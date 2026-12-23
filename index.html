@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://bmreyes25.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://bmreyes25.github.io/"><meta property="og:title" content="Benjamin Reyes | Electrical Engineering Student">
 <meta property="og:description" content="Electrical engineering student at Cal State Fullerton. I put live iPhone maps behind my car’s steering wheel.">
-<meta property="og:image" content="https://bmreyes25.github.io/share-card-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<meta property="og:image" content="https://bmreyes25.github.io/share-card-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M16 6l8 20-8-5-8 5z' fill='%233b8bff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -67,60 +67,35 @@ h1{display:flex;justify-content:space-between;gap:20px;font-size:clamp(46px,7.4v
 h1>span:last-child{text-align:right}
 .roll{display:inline-block;height:1.16em;overflow:hidden;vertical-align:bottom;margin-block:-.115em;transition:width .5s cubic-bezier(.6,0,.2,1)}
 .roll span{display:block;line-height:1.16;width:max-content;transition:transform .5s cubic-bezier(.6,0,.2,1)}
-#dash{margin-top:clamp(20px,2.2vw,32px);perspective:1400px}
+#dash{margin-top:clamp(-34px,-1.600vw,-8px);perspective:1400px}
 @media(prefers-reduced-motion:no-preference){#dash{animation:rise 1.3s .1s var(--out) both}h1>span{animation:line 1s var(--out) both}h1>span+span{animation-delay:.12s}#ctl{animation:line .9s .55s var(--out) both}@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.92)}}@keyframes line{from{opacity:0;transform:translateY(.4em);filter:blur(10px)}}}
-#pod{position:relative;width:min(100%,122vh);max-width:1180px;margin:auto;container-type:inline-size;transition:transform .25s ease-out}
-#pod svg{pointer-events:none;display:block;width:100%;overflow:visible;font-family:"Inter Tight",system-ui,sans-serif}
-#pod svg text{fill:#fff}#pod .grn{fill:#7df02a}#pod .ln{fill:none}#pod .glo{filter:url(#soft)}#ev,#brake,.lamp{transition:opacity .3s ease}.test{opacity:0}#pod text{font-variant-numeric:tabular-nums}
-#map{position:absolute;left:33.1%;width:34.2%;top:46.4%;height:36.4%;border-radius:2.6cqw 3cqw 0 0;-webkit-mask:linear-gradient(#0000,#000 7% 95%,#0000);mask:linear-gradient(#0000,#000 7% 95%,#0000)}
+@font-face{font-family:Dash;src:url(dash-digits.woff2);font-weight:600}
+h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden}#pod{position:relative;width:min(100vw,152vh,1560px);margin:auto;transition:transform .25s ease-out;-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000),linear-gradient(#0000,#000 13% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000) intersect,linear-gradient(#0000,#000 13% 84%,#0000)}
+#pod svg,#shot{display:block;width:100%;height:auto}#pod svg{position:absolute;inset:0;pointer-events:none;font-family:Dash,"Inter Tight",sans-serif;font-weight:600;filter:blur(.35px)}#pod text{fill:#f8f7f3;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#map,#fac{position:absolute;left:36.35%;width:27.8%;top:44.2%;height:29.4%;clip-path:polygon(6.3% 0,92.300% 0,95.500% 16%,98% 38%,100% 68%,100% 100%,0 100%,0 68%,1% 38%,3.300% 16%)}#evoff,#gc{transition:opacity .3s ease}
+@media(prefers-reduced-motion:no-preference){#pod{animation:wake 1.5s both}@keyframes wake{0%{filter:brightness(.05)}22%{filter:brightness(.08)}26%{filter:brightness(.7)}31%{filter:brightness(.25)}48%{filter:brightness(1.25)}100%{filter:brightness(1)}}}
+#trip{min-width:15em;text-align:center;color:var(--soft);font-size:16px;margin:16px auto 0;font-variant-numeric:tabular-nums}
 #ctl{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:34px}
 #drive{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-width:170px}
 .seg{display:flex;padding:4px;border-radius:99px}.seg button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft);font:600 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}.seg{position:relative}.seg button{position:relative;z-index:1;transition:color .2s ease}.seg [aria-pressed=true]{color:#fff}.seg i{position:absolute;left:0;top:4px;height:44px;border-radius:99px;background:#ffffff24;transition:transform .25s var(--inout),width .25s var(--inout)}
 #hi{max-width:36em;margin:26px auto 0;text-align:center;font-size:clamp(18px,1.9vw,21px);text-wrap:balance}#hi+p{text-align:center;margin-top:10px}
-@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#dash{overflow-x:clip;margin-inline:-20px}#pod{width:184vw;max-width:none;margin-left:-42vw}}
+@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#pod{width:246vw;margin-left:-72.800vw}}
 </style>
 <header id="top" class="wrap">
   <h1 aria-label="Benjamin Reyes. I build for cars, iPhones and markets."><span aria-hidden="true">Benjamin<br>Reyes</span><span aria-hidden="true">I build for<br>(<span class="roll" id="roll"><span>cars</span><span>iPhones</span><span>markets</span><span>cars</span></span>)</span></h1>
-  <div id="dash"><div id="pod"><svg viewBox="0 0 1240 470" aria-hidden="true">
-    <defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9d4cb"/><stop offset=".4" stop-color="#77716a"/><stop offset=".72" stop-color="#3b3a3e"/><stop offset="1" stop-color="#c4c2c4"/></linearGradient>
-    <radialGradient id="well" cx=".5" cy="0" r="1.1"><stop stop-color="#1a1b25"/><stop offset=".7" stop-color="#07070a"/></radialGradient><radialGradient id="face" cx=".5" cy=".75" r=".8"><stop stop-color="#1b1d2e"/><stop offset="1" stop-color="#060609"/></radialGradient>
-    <radialGradient id="halo"><stop stop-color="#1f49ff" stop-opacity=".55"/><stop offset="1" stop-color="#1f49ff" stop-opacity="0"/></radialGradient><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fc411"/><stop offset="1" stop-color="#b4ff4a"/></linearGradient>
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-    <ellipse cx="620" cy="290" rx="620" ry="280" fill="url(#halo)"/>
-    <path d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300V331Z" fill="url(#well)" stroke="none"/><path class="ln" d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300" stroke="url(#rim)" stroke-width="9" stroke-linejoin="round"/><path class="ln" d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300" stroke="#0008" stroke-width="2"/>
-    <path class="ln glo" d="M9 392Q2 300 50 226" stroke="#27e06a" stroke-width="4" stroke-linecap="round"/>
-    <g class="ln" stroke="#eef0f6" stroke-width="8"><path class="bar" d="M46 300H104"/><path class="bar" d="M46 311H104"/><path class="bar" d="M46 322H104"/><path class="bar" d="M46 333H104"/><path class="bar" d="M46 344H104"/><path class="bar" d="M46 355H104"/><path class="bar" d="M46 366H104"/><path class="bar" d="M46 377H104"/><path class="bar" d="M46 388H104"/><path class="bar" d="M46 399H104"/></g><path class="ln" d="M218 224H180L124 286Q116 295 116 307V398H160M116 312H150" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ln" d="M180 234L132 288Q125 296 125 308V388" stroke="#8dff1f" stroke-width="5"/>
-    <text x="228" y="232" font-size="24" font-weight="600" text-anchor="start">F</text><text x="170" y="406" font-size="24" font-weight="600" text-anchor="start">L</text>
-    <g class="ln" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><g transform="translate(170 312)"><path d="M0 8h30v20H0zM5 8V3h6v5M19 8V3h6v5M5 18h7M18 18h7M21.500 14.500v7"/><path d="M34 13v19H7M38 17v19H12" opacity=".6"/></g></g><path d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940V331Z" fill="url(#well)" stroke="none"/><path class="ln" d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940" stroke="url(#rim)" stroke-width="9" stroke-linejoin="round"/><path class="ln" d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940" stroke="#0008" stroke-width="2"/>
-    <path class="ln glo" d="M1231 392Q1238 300 1190 226" stroke="#27e06a" stroke-width="4" stroke-linecap="round"/>
-    <g class="ln" stroke="#eef0f6" stroke-width="8"><path class="bar" d="M1194 300H1136"/><path class="bar" d="M1194 311H1136"/><path class="bar" d="M1194 322H1136"/><path class="bar" d="M1194 333H1136"/><path class="bar" d="M1194 344H1136"/><path class="bar" d="M1194 355H1136"/><path class="bar" d="M1194 366H1136"/><path class="bar" d="M1194 377H1136"/><path class="bar" d="M1194 388H1136"/><path class="bar" d="M1194 399H1136"/></g><path class="ln" d="M1022 224H1060L1116 286Q1124 295 1124 307V398H1080M1124 312H1090" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ln" d="M1060 234L1108 288Q1115 296 1115 308V388" stroke="#9aa0b4" stroke-width="5"/>
-    <text x="1012" y="232" font-size="24" font-weight="600" text-anchor="end">F</text><text x="1070" y="406" font-size="24" font-weight="600" text-anchor="end">E</text>
-    <g class="ln" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><g transform="translate(1032 308)"><path d="M10 30V4q0-3 3-3h11q3 0 3 3v26M7 30h23M14 6h9v8h-9zM27 15h3q3 0 3 3v6q0 3 2.500 3t2.500-3V11l-5-5"/><path d="M3 11v10l-6-5z" fill="#fff"/></g></g>
-    <path d="M296 40H420Q438 40 431 57Q344 122 312 232H296Q282 232 282 218V54Q282 40 296 40Z" fill="#23242e" opacity=".85"/><path d="M944 40H820Q802 40 809 57Q868 98 904 146H944Q958 146 958 132V54Q958 40 944 40Z" fill="#23242e" opacity=".85"/><path d="M916 164H944Q958 164 958 178V218Q958 232 944 232H930Q928 198 916 164Z" fill="#23242e" opacity=".85"/>
-    <g font-weight="600"><text id="gear" x="322" y="118" font-size="46" text-anchor="middle" style="fill:#ff4a3d">P</text><text x="322" y="150" font-size="20" text-anchor="middle" class="grn">READY</text><text id="ev" x="320" y="178" font-size="24" text-anchor="middle" font-style="italic" class="grn">EV</text><text x="856" y="78" font-size="20" text-anchor="middle" class="grn">ACC</text><text x="922" y="78" font-size="20" text-anchor="middle" class="grn">LKAS</text></g>
-    <path d="M318.0 330A302 302 0 0 1 922 330V336H990V424Q990 444 970 444H352Q332 444 326 424Q318 380 318 330Z" fill="url(#face)"/>
-    <path class="ln" d="M314.0 330.0A306 306 0 0 1 926.0 330.0" stroke="url(#rim)" stroke-width="7"/><path class="ln" d="M318.0 330.0A302 302 0 0 1 922.0 330.0" stroke="#4a56c8" stroke-width="1.5" opacity=".8"/>
-    <path class="ln glo" d="M330.0 330.0A290 290 0 0 1 910.0 330.0" stroke="#2a4bff" stroke-width="4"/><path class="ln" d="M330.0 330.0A290 290 0 0 1 910.0 330.0" stroke="#4364ff" stroke-width="3"/>
-    <path class="ln" d="M347.0 330.0A273 273 0 0 1 893.0 330.0" stroke="#ffffff2b" stroke-width="20" stroke-dasharray="1.500 3.500"/>
-    <path class="ln" d="M364.0 330.0A256 256 0 0 1 810.2 158.7" stroke="#12206e" stroke-width="15"/><path class="ln" d="M810.2 158.7A256 256 0 0 1 829.7 183.2" stroke="#2f55ff" stroke-width="15" stroke-dasharray="3 2.500"/><path class="ln" d="M832.2 186.8A256 256 0 0 1 876.0 330.0" stroke="#e9ebf5" stroke-width="15"/>
-    <path id="gb" class="ln" d="M364.0 330.0A256 256 0 0 1 876.0 330.0" pathLength="100" stroke="#2f5bff" stroke-width="15" stroke-dasharray="0 200"/>
-    <path class="ln" d="M364.0 334.5A256 256 0 0 0 386.1 434.1" stroke="#23401a" stroke-width="15"/><path id="gc" class="ln" d="M364.0 334.5A256 256 0 0 0 386.1 434.1" pathLength="100" stroke="url(#chg)" stroke-width="17" stroke-dasharray="0 200"/><path class="ln" d="M347.0 334.8A273 273 0 0 0 370.6 441.0" stroke="#ffffff24" stroke-width="20" stroke-dasharray="1.500 3.500"/>
-    <g class="ln" stroke="#fff" stroke-width="6"><path d="M878.7 222.8L896.2 215.6"/><path d="M818.0 132.0L831.4 118.6"/><path d="M727.2 71.3L734.4 53.8"/><path d="M512.8 71.3L505.6 53.8"/><path d="M422.0 132.0L408.6 118.6"/><path d="M361.3 222.8L343.8 215.6"/><path d="M620.0 54.0L620.0 30.0" stroke-width="8"/><path d="M345.1 383.4L329.4 386.5M358.6 430.3L343.7 436.1"/><path d="M318 331H386M854 331H922" stroke-width="7"/></g>
-    <g font-weight="600" font-size="17"><text transform="translate(395 322) rotate(-86)">POWER</text><text transform="translate(406 412) rotate(-101)">CHARGE</text></g>
-    <g id="needle"><path d="M314 330H396" stroke="#8fb0ff" stroke-width="12" opacity=".55" filter="url(#soft)"/><path d="M316 330H396" stroke="#fff" stroke-width="7"/></g>
-    <g font-weight="600"><text id="mph" x="690" y="207" font-size="122" text-anchor="end" letter-spacing="-4">0</text><text x="698" y="207" font-size="28" font-weight="500">mph</text></g>
-    <g font-weight="500" font-size="25"><g class="ln" stroke="#fff" stroke-width="2.400" transform="translate(452 417)"><circle r="16"/><circle r="5" fill="#fff"/><path d="M0-29l-7 9h14z" fill="#fff" stroke="none" transform="translate(0 1)"/><path d="M-11-3l-3 3 3 3M11-3l3 3-3 3M-3 11l3 3 3-3"/></g><text x="474" y="426">: Menu</text><text id="odo" x="656" y="426" text-anchor="middle">168,378 miles</text><text x="800" y="426" text-anchor="middle">50°F</text><text x="862" y="392" font-size="21">Range</text><text x="862" y="426" font-size="21"><tspan id="range" font-size="36" font-weight="600">143</tspan> miles</text></g>
-    <g class="lamp" id="lights" stroke="#22e36a" stroke-width="2.600" fill="none" transform="translate(996 262)"><path d="M-3-7q-9 0-9 7t9 7zM3-7q9 0 9 7T3 7zM-17-6l-8-3M-17 0h-9M-17 6l-8 3M17-6l8-3M17 0h9M17 6l8 3"/></g>
-    <path class="lamp test" d="M236 118l18-15v9h16v12h-16v9z" fill="#2cf07a"/><path class="lamp test" d="M1004 118l-18-15v9h-16v12h16v9z" fill="#2cf07a"/><text id="brake" x="1050" y="462" font-size="20" font-weight="600" style="fill:#ff3b30" text-anchor="middle">BRAKE</text></svg>
-    <canvas id="map" role="img" aria-label="Animated instrument cluster showing a navigation map in perspective"></canvas></div></div>
+  <div id="dash"><div id="pod"><img id="shot" src="dash-live.jpg" width="1824" height="640" alt="Photo of my car’s instrument cluster at night">
+    <img id="fac" src="dash-compass.jpg" alt=""><canvas id="map" role="img" aria-label="Moving street map on the instrument cluster"></canvas>
+    <svg viewBox="170 540 1824 640" aria-hidden="true"><defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <rect id="evoff" x="716" y="760" width="66" height="27" rx="5" fill="#2f2e3a" filter="url(#bl)" opacity="0"/>
+      <path id="gc" d="M807 948A273 273 0 0 0 829 1050" fill="none" stroke="#c9ff63" stroke-width="20" filter="url(#bl)" opacity="0"/>
+      <g id="needle"><path d="M774 945H846" stroke="#7da4ff" stroke-width="16" opacity=".5" filter="url(#bl)"/><path d="M774 945H846" stroke="#fdfcf8" stroke-width="7"/></g>
+      <text id="mph" x="1148" y="818.500" font-size="131" text-anchor="end">0</text><text id="odo" x="1133" y="1048.500" font-size="32" text-anchor="end">168378</text><text x="1135" y="1048.500" font-size="25">miles</text></svg></div></div>
   <div id="ctl"><button class="btn main" id="drive">Hold to drive</button>
     <div class="seg glass" role="group" aria-label="Dashboard version"><button id="stock" aria-pressed="false">Factory</button><button id="link" aria-pressed="true">With ClarityLink</button></div></div>
+  <p id="trip">2.4 mi to Cal State Fullerton</p>
   <p id="hi">I’m an electrical engineering student at Cal State Fullerton. I got live iPhone maps running behind the steering wheel of my own car.</p>
-  <p class="note">Playable recreation of my dash. <a href="#film">Watch the real one drive.</a></p>
+  <p class="note">A real photo of my dash. The speed, needle and map are live. <a href="#film">Watch the real one drive.</a></p>
 </header>
-
-<style>#about p{font-size:clamp(28px,4.6vw,56px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:auto;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}</style>
-<section id="about" class="wrap" aria-label="About me"><p id="say">I take things that already work and find out what else they can do. My car learned a new screen. My phone runs my own trading app. Off the laptop, I coach basketball and work for City of Walnut Community Services, in the gym at the Teen Center.</p></section>
 
 <style>
 #path{margin-top:56px;padding:clamp(22px,4vw,44px)}
@@ -256,24 +231,19 @@ h1>span:last-child{text-align:right}
 </section>
 
 <style>
-#me .duo{align-items:stretch}#pad{position:relative;min-height:600px;border-radius:30px;overflow:hidden;border:1px solid var(--line);background-clip:padding-box!important;background:linear-gradient(#02030a,#050b20 55%,#13275c 84%,#3c6bb8)}
-#pad .st{position:absolute;inset:0;background-size:320px 320px;animation:none}#pad .moon{position:absolute;right:12%;top:10%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 34% 34%,#f4f3ee,#a9a9b0 62%,#5a5b66);box-shadow:0 0 60px #cfd8ff40}
-#ground{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(#0b0d14,#05060a);border-top:2px solid #2c3345}#ground::before{content:"";position:absolute;left:50%;top:-8px;width:150px;height:8px;margin-left:-75px;border-radius:4px 4px 0 0;background:#4b5366}
-#tower{position:absolute;left:calc(50% + 62px);bottom:74px;width:34px;height:290px}#ship{position:absolute;left:50%;bottom:82px;width:80px;margin-left:-40px;will-change:transform}#ship svg{display:block;width:80px;overflow:visible}
-#fire{transform-origin:40px 304px;transform:scaleY(0);opacity:0}#ship.burn #fire{opacity:1;transform:none;transition:transform .5s var(--out),opacity .2s ease;animation:flick .09s linear infinite alternate}@keyframes flick{to{transform:scale(.92,1.14)}}
-.puff{position:absolute;bottom:64px;left:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(circle,#ffffffb0,#c9d4f000 70%);pointer-events:none}
-#go{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);min-width:170px}#count{position:absolute;inset:0 0 auto;top:30%;text-align:center;font-size:120px;font-weight:600;letter-spacing:-.05em;opacity:0;pointer-events:none}
-#alt{position:absolute;left:22px;top:20px;font-size:15px;color:#d5dcf2;font-variant-numeric:tabular-nums}#alt b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;color:#fff}
-#likes{display:flex;flex-direction:column;justify-content:center}#likes li{padding:26px 0;border-top:1px solid var(--line)}#likes li:first-child{border-top:0}#likes h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1}#likes p{color:var(--soft);font-size:18px;margin-top:10px;max-width:30em}
-@media(max-width:760px){#pad{min-height:540px}#tower{height:250px}}
+#about p{font-size:clamp(28px,4.4vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:56px auto 0;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}
+#pad{position:relative;margin-top:clamp(50px,8vw,110px);height:min(860px,92vh);min-height:640px;overflow:hidden;background:#050506 url(rocket-poster.jpg) center/cover}#pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}#pad canvas.on{opacity:1}#pad canvas:active{cursor:grabbing}
+#pad::before{content:"";position:absolute;z-index:1;inset:0 45% 0 0;background:linear-gradient(90deg,#000000b8,#0000);pointer-events:none}
+#likes{position:absolute;z-index:2;left:max(20px,calc(50% - 590px));top:50%;translate:0 -50%;width:min(480px,44%);pointer-events:none}#likes li{padding:20px 0;border-bottom:1px solid #ffffff3a}#likes li:first-child{padding-top:0}#likes h3{font-size:26px;letter-spacing:-.03em;line-height:1.15}#likes p{color:#c9cad4;font-size:17px;margin-top:6px}
+#hud{position:absolute;z-index:2;right:max(20px,calc(50% - 590px));bottom:34px;display:flex;align-items:center;gap:26px}#hud p{text-align:right;font-variant-numeric:tabular-nums;color:#c9cad4;font-size:16px;line-height:1.3}#hud b{display:block;color:#fff;font-size:30px;font-weight:600;letter-spacing:-.03em}#hud .btn{min-width:150px}
+@media(max-width:760px){#pad{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;background:none}#pad canvas{position:relative;display:block;height:560px;background:#050506}#pad::before{display:none}#hud{position:static;justify-content:space-between;padding:16px 20px 0}#hud p{text-align:left}#likes{order:2;position:static;translate:none;width:auto;padding:34px 20px 0}#likes li:first-child{padding-top:20px}}
 </style>
-<section id="me" class="wrap">
+<section id="me">
   <h2>Get to know me</h2>
-  <div class="duo"><div id="pad"><div class="st"></div><div class="moon"></div><p id="alt"><b id="km">0 km</b><span id="phase">On the pad</span></p><div id="count" aria-hidden="true"></div>
-    <svg id="tower" viewBox="0 0 34 290" preserveAspectRatio="none" fill="none" stroke="#56617c" stroke-width="2.500" aria-hidden="true"><path d="M4 0V290M30 0V290M4 0H30M4 0L30 41 4 82 30 123 4 164 30 205 4 246 30 290M4 60H-30M4 190H-30"/></svg>
-    <div id="ship"><svg viewBox="0 0 80 306" aria-hidden="true"><defs><linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#5b606c"/><stop offset=".22" stop-color="#f3f5fa"/><stop offset=".45" stop-color="#b9bfcc"/><stop offset=".8" stop-color="#4d525e"/><stop offset="1" stop-color="#23262e"/></linearGradient><linearGradient id="dk" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#30343e"/><stop offset=".3" stop-color="#767d8c"/><stop offset="1" stop-color="#14161b"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#9fd0ff"/><stop offset=".6" stop-color="#ff9a4a"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></linearGradient></defs><path id="fire" d="M24 304Q14 372 40 450 66 372 56 304z" fill="url(#fl)"/><path d="M22 250L4 288V300L24 286zM58 250L76 288V300L56 286z" fill="url(#dk)"/><path d="M40 0C52 18 60 44 60 74V292H20V74C20 44 28 18 40 0Z" fill="url(#st)"/><path d="M40 0C46 9 51 20 54.500 32H25.500C29 20 34 9 40 0Z" fill="#3b8bff"/><path d="M20 118H60V130H20z" fill="#14161b"/><path d="M20 84H60M20 168H60M20 206H60M20 248H60" stroke="#0004" stroke-width="1.500"/><circle cx="40" cy="62" r="8" fill="#0b1424" stroke="#dfe4ee" stroke-width="3"/><circle cx="38" cy="60" r="2.500" fill="#8fc0ff"/><path d="M26 292H54L58 306H22z" fill="url(#dk)"/></svg></div>
-    <div id="ground"></div><button class="btn main" id="go">Launch</button></div>
-  <ul id="likes"><li><h3>Tesla and everything electric</h3><p>I love Tesla and EVs. My own car is a plug-in hybrid, and I’ve already changed what its dashboard can do.</p></li><li><h3>Rockets, SpaceX and Starship</h3><p>I love rockets, especially the kind that fly back and land. Press launch.</p></li><li><h3>How computers and AI work</h3><p>I’m always learning more about what’s going on underneath, from the hardware up.</p></li><li><h3>Whatever’s new in tech</h3><p>If something new comes out, I want to know how it works.</p></li></ul></div>
+  <div id="about" class="wrap"><p id="say">I take things that already work and find out what else they can do. My car learned a new screen. My phone runs my own trading app. Off the laptop, I coach basketball and work for City of Walnut Community Services, in the gym at the Teen Center.</p></div>
+  <div id="pad"><canvas id="rocket" role="img" aria-label="A steel two-stage rocket on its launch pad beside a tower. Drag to turn it."></canvas>
+    <ul id="likes"><li><h3>Tesla and everything electric</h3><p>I love Tesla and EVs. My own car is a plug-in hybrid, and I’ve already changed what its dashboard can do.</p></li><li><h3>Rockets, SpaceX and Starship</h3><p>I love rockets, especially the kind that come home and get used again. Press launch.</p></li><li><h3>How computers and AI work</h3><p>I’m always learning more about what’s going on underneath, from the hardware up.</p></li><li><h3>Whatever’s new in tech</h3><p>If something new comes out, I want to know how it works.</p></li></ul>
+    <div id="hud"><p><b id="km">0 km</b><span id="phase">Drag to turn it</span></p><button class="btn main" id="go">Launch</button></div></div>
 </section>
 
 <style>#contact{text-align:center;padding-bottom:60px}#mail{font-size:clamp(20px,3.6vw,40px);letter-spacing:-.03em;margin-top:34px}#mail a{text-decoration-thickness:1px;text-underline-offset:.2em}#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 90px}</style>
@@ -319,38 +289,40 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').hidePo
  if(!calm)setInterval(()=>{i++;set();if(i===k.length-1)setTimeout(()=>{k.forEach(s=>s.style.transition='none');box.style.transition='none';i=0;set();box.offsetWidth;k.forEach(s=>s.style.transition='');box.style.transition=''},700)},2600)}
 
 /* the drivable dash */
-{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.7,intro=calm?9:0;
-const rx=z=>80*Math.sin(z/420)+46*Math.sin(z/190+1),slope=z=>80/420*Math.cos(z/420)+46/190*Math.cos(z/190+1),rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
-const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.62,hz=h*.2,U=clamp(h/200,.6,1.1),back=150,a=Math.atan(slope(s)),ca=Math.cos(a),sa=Math.sin(a),x0=rx(s);
- // offset from the route + distance along it + height -> screen
- const P=(o,z,y=0)=>{const dx=rx(z)+o-x0,dz=z-s,X=dx*ca-dz*sa,Z=dx*sa+dz*ca+back;return Z<45?null:[w/2+X*F/Z,hz+(H-y)*F/Z]};
- const quad=(pts,col)=>{if(pts.some(p=>!p))return;g.fillStyle=col;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
- g.fillStyle='#07080c';g.fillRect(0,0,w,h);
- if(mix>.01){g.save();g.globalAlpha=mix;g.fillStyle='#2b3f86';g.fillRect(0,hz,w,h);
-  const C=210,i0=Math.floor((s-120)/C),i1=i0+8;
-  for(let i=i1;i>=i0;i--)for(const d of[-1,1])if(rnd(i*7+d*3)<.22)quad([P(d*34,i*C+22),P(d*225,i*C+22),P(d*225,i*C+C-22),P(d*34,i*C+C-22)],'#20607c');
-  for(let i=i1;i>=i0;i--){for(let o=-900;o<900;o+=60)quad([P(o,i*C-9),P(o+61,i*C-9),P(o+61,i*C+9),P(o,i*C+9)],'#17204a')}
-  const strip=(o,hw,z0,z1,col)=>{for(let z=z1;z>z0;z-=24)quad([P(o-hw,z-25),P(o+hw,z-25),P(o+hw,z),P(o-hw,z)],col)};
-  const z0=Math.floor((s-130)/24)*24,z1=z0+1650;strip(-250,8,z0,z1,'#17204a');strip(250,8,z0,z1,'#17204a');strip(0,20,z0,z1,'#141c40');strip(0,8,s-2,s+1500,'#2492ff');
-  for(let i=i1;i>=i0;i--)for(let j=2;j>=0;j--)for(const d of[-1,1]){if(rnd(i*7+d*3)<.22)continue;for(let n=1;n>=0;n--){const q=i*31+j*5+d*11+n*17,o1=d*(42+n*92+rnd(q)*14),o2=o1+d*(48+rnd(q+1)*26),a1=i*C+24+j*56,a2=a1+42,y=9+rnd(q+2)*30;
-   quad([P(o1,a1,y),P(o1,a2,y),P(o1,a2),P(o1,a1)],'#31478f');quad([P(o1,a1,y),P(o2,a1,y),P(o2,a1),P(o1,a1)],'#3b54a6');quad([P(o1,a1,y),P(o2,a1,y),P(o2,a2,y),P(o1,a2,y)],'#4a66bd')}}
-  const f=g.createLinearGradient(0,hz-6,0,hz+h*.3);f.addColorStop(0,'#07080c');f.addColorStop(1,'#07080c00');g.fillStyle=f;g.fillRect(0,0,w,hz+h*.3);
-  const p=P(0,s);g.translate(...p);g.scale(U,U);g.fillStyle='#fff';g.beginPath();g.arc(0,-2,27,0,7);g.fill();g.fillStyle='#1673e6';g.beginPath();g.arc(0,-2,23,0,7);g.fill();g.scale(.8,.8);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-20);g.lineTo(16,12);g.lineTo(0,5);g.lineTo(-16,12);g.closePath();g.fill();g.restore();
-  g.save();g.globalAlpha=mix;const fs=Math.max(13,18*U),msg=done?'Arrived':left.toFixed(1)+' mi to Cal State Fullerton';g.font=`600 ${fs}px ${FONT}`;const tw=g.measureText(msg).width,bw=tw+fs*1.6,bx=(w-bw)/2,by=h*.05;g.fillStyle='#1a86f5';g.beginPath();g.roundRect(bx,by,bw,fs*1.9,fs*.6);g.fill();g.fillStyle='#fff';g.fillText(msg,bx+fs*.8,by+fs*1.3);g.restore()}
- if(mix<.99){g.save();g.globalAlpha=1-mix;const cx=w/2,cy=h*.46,rx1=w*.17,ry=h*.21;g.strokeStyle='#ffffff50';g.lineWidth=1;g.beginPath();for(let n=-6;n<=6;n++){g.moveTo(cx+n*w*.035,h*.2);g.lineTo(cx+n*w*.075,h*.95)}for(const f of[.2,.29,.41,.56,.74,.95]){const q=6*w*(.035+.04*(f-.2)/.75);g.moveTo(cx-q,h*f);g.lineTo(cx+q,h*f)}g.stroke();
-  g.fillStyle='#0b0c12';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy+4*U,rx1,ry,0,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(cx,cy,rx1,ry,0,0,7);g.fill();g.stroke();
-  for(let n=0;n<16;n++){const b=n*Math.PI/8-a*2-Math.PI/2,c1=Math.cos(b),s1=Math.sin(b);if(n){g.lineWidth=1.2;g.beginPath();g.moveTo(cx+c1*rx1*.93,cy+s1*ry*.93);g.lineTo(cx+c1*rx1*.8,cy+s1*ry*.8);g.stroke()}else{g.fillStyle='#ff3b30';g.beginPath();g.moveTo(cx+c1*rx1*1.02,cy+s1*ry*1.02);g.lineTo(cx+Math.cos(b-.16)*rx1*.76,cy+Math.sin(b-.16)*ry*.76);g.lineTo(cx+Math.cos(b+.16)*rx1*.76,cy+Math.sin(b+.16)*ry*.76);g.fill()}}
-  g.fillStyle='#0b0c12';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,rx1*.66,ry*.66,0,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.font=`600 ${Math.max(15,24*U)}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(['WNW','NW','NNW','N','NNE','NE','ENE'][clamp(Math.round(a*2/(Math.PI/8)),-3,3)+3],cx,cy);g.restore()}};
-const arc=(e,p)=>e.setAttribute('stroke-dasharray',`${p<.5?0:p} 200`);
-const dial=p=>{$('needle').setAttribute('transform',`rotate(${p>0?p*180:Math.max(-23,p*42)} 620 330)`);arc($('gb'),Math.max(0,p)*100);arc($('gc'),Math.min(1,Math.max(0,-p*1.8))*100)};
+{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.6,intro=calm?9:0;
+const rx=z=>70*Math.sin(z/420)+38*Math.sin(z/190+1),slope=z=>70/420*Math.cos(z/420)+38/190*Math.cos(z/190+1),rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const ST=['Nutwood Ave','Yorba Linda Blvd','Bastanchury Rd','Chapman Ave'];
+const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.93,hz=-h*.02,back=150,a=Math.atan(slope(s)),ca=Math.cos(a),sa=Math.sin(a),x0=rx(s),k=h/122;
+ const P=(o,z)=>{const dx=rx(z)+o-x0,dz=z-s,X=dx*ca-dz*sa,Z=dx*sa+dz*ca+back;return Z<62?null:[w/2+X*F/Z,hz+H*F/Z]};
+ const quad=(p,col)=>{if(p.some(q=>!q))return;g.fillStyle=col;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()};
+ const line=(p,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();let on=false;for(const q of p){if(!q){on=false;continue}on?g.lineTo(...q):g.moveTo(...q);on=true}g.stroke()};
+ const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#212f78');sky.addColorStop(.35,'#2a3f95');sky.addColorStop(1,'#4468c9');g.fillStyle=sky;g.fillRect(0,0,w,h);
+ const C=300,i0=Math.floor((s-120)/C),i1=i0+7;g.lineJoin='round';
+ // lots and side streets, thin like the real map
+ for(let i=i1;i>=i0;i--)for(const d of[-1,1]){const r=rnd(i*7+d*3),z0=i*C+34,z1=(i+1)*C-34,o0=d*62,o1=d*(200+r*90);const near=clamp(1.7-(z0-s)/900,.5,1.6)*k;
+  line([P(o0,z0),P(o1,z0),P(o1,z1),P(o0,z1),P(o0,z0)],'#5f8ce0',near);const n=r<.3?0:r<.65?7:4;for(let j=1;j<n;j++){const q=z0+(z1-z0)*j/n;line([P(d*92,q),P(d*(170+r*60),q+d*10)],'#5781d8',near*.8)}
+  line([P(o1,(z0+z1)/2),P(d*520,(z0+z1)/2+40)],'#5b87dc',near*1.3)}
+ const road=(pts,hw,col)=>{for(let j=0;j<pts.length-1;j++){const[A,B]=[pts[j],pts[j+1]];quad([P(A[0]-hw*A[2],A[1]-hw*A[3]),P(A[0]+hw*A[2],A[1]+hw*A[3]),P(B[0]+hw*B[2],B[1]+hw*B[3]),P(B[0]-hw*B[2],B[1]-hw*B[3])],col)}};
+ const main=o=>{const p=[];for(let z=Math.floor((s-100)/22)*22+1900;z>s-110;z-=22)p.push([o,z,1,0]);return p},cross=(z,o)=>{const p=[];for(let x=-720;x<=720;x+=40)p.push([x,z+o,0,1]);return p};
+ for(let i=i1;i>=i0;i--){for(const o of[-9,11]){road(cross(i*C,o),8.5,'#3a5cb4');road(cross(i*C,o),6.8,'#7db4ec')}}
+ for(const o of[-25,0]){road(main(o),10.5,'#3a5cb4');road(main(o),8.4,'#7db4ec')}
+ road(main(0).filter(p=>p[1]>s-4),4.6,'#1f93ee');
+ for(let z=Math.floor(s/26)*26+900;z>s-90;z-=26)for(const o of[-25])quad([P(o-.5,z),P(o+.5,z),P(o+.5,z+12),P(o-.5,z+12)],'#cfe6ff');
+ const f=g.createLinearGradient(0,0,0,h*.34);f.addColorStop(0,'#1c2968f0');f.addColorStop(1,'#1c296800');g.fillStyle=f;g.fillRect(0,0,w,h*.34);
+ g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ for(let i=i0+1;i<=i0+3;i++){const z=i*C,q=P(-150,z+2),l=P(0,z+26);if(q&&q[1]>h*.16&&q[1]<h*.95&&q[0]>w*.1){const fs=clamp(15.5*k*(.62+q[1]/h*.5),10,21);g.font=`600 ${fs}px Dash,${FONT}`;g.strokeStyle='#24398f';g.lineWidth=fs*.24;const n=ST[((i%4)+4)%4];g.strokeText(n,q[0],q[1]);g.fillStyle='#fff';g.fillText(n,q[0],q[1])}
+  if(l&&l[1]>h*.2&&l[1]<h*.72){const u=clamp(l[1]/h,.3,.8)*k*13;g.fillStyle='#fff';g.beginPath();g.roundRect(l[0]-u*.5,l[1]-u*1.7,u,u*1.75,u*.28);g.fill();g.fillStyle='#22337e';g.beginPath();g.roundRect(l[0]-u*.36,l[1]-u*1.55,u*.72,u*1.46,u*.2);g.fill();['#ff6a5e','#ffc84a','#57e08a'].forEach((q,n)=>{g.fillStyle=q;g.beginPath();g.arc(l[0],l[1]-u*(1.3-n*.47),u*.17,0,7);g.fill()})}}
+ const p=P(0,s);g.save();g.translate(...p);g.scale(k*.86,k*.86);g.fillStyle='#8fc0ff38';g.beginPath();g.ellipse(0,2,34,24,0,0,7);g.fill();g.beginPath();g.moveTo(0,-15);g.quadraticCurveTo(6,-4,15,9);g.quadraticCurveTo(16,14,10,13.5);g.quadraticCurveTo(0,8.500,-10,13.5);g.quadraticCurveTo(-16,14,-15,9);g.quadraticCurveTo(-6,-4,0,-15);g.closePath();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#4fcfc6';g.fill();g.restore()};
+const dial=p=>{$('needle').setAttribute('transform',`rotate(${p>0?p*180:Math.max(-22,p*42)} 1080 945)`);$('gc').style.opacity=clamp(-p*1.7,0,.85)};
 loop(c,dt=>{boot-=dt;if(intro<1.7){v=0;pw=0}
  // hold: throttle eases in and the white needle climbs. let go: the motor charges the battery until it settles at a cruise
  const idle=calm?0:20,want=done?-.7:held?.94:v>idle+1.5?-.55:v<idle-1?.24:idle?.1:0;pw+=(want-pw)*Math.min(1,dt*(held?.32:2.4));
  if(held||done||v>idle+1.5)v+=((pw>0?pw*11.5:pw*15)-v*v*.00068)*dt;else v+=(idle-v)*Math.min(1,dt*.55);v=clamp(v,0,112);if(done&&v<.6)v=0;s+=v*1.5*dt;
- if(!done){left-=v*dt/3600*14;if(left<=.04){done=4.5}}else{done-=dt;if(done<=0){done=0;left=2.4}}
- mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.2,0,1);draw();$('mph').textContent=Math.round(v);miles+=v*dt/3600*14;$('odo').textContent=Math.floor(miles).toLocaleString('en-US')+' miles';$('gear').textContent=v>.5?'D':'P';$('gear').style.fill=v?'#fff':'#ff4a3d';$('range').textContent=Math.max(0,Math.round(143-(miles-168378)));dial(v||held?pw:0);$('ev').style.opacity=pw>.78?0:1;$('brake').style.opacity=v?0:1;
- // ignition self-test: every gauge sweeps up and back once
- if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.2)/1.5,0,1))**1.4;$('mph').textContent=Math.round(q*88);dial(q);arc($('gc'),q*100);document.querySelectorAll('.test').forEach(e=>e.style.opacity=intro<1.4?1:0);document.querySelectorAll('.bar').forEach((b,i)=>b.style.opacity=(i%11)/11>1-q||intro>1.6?1:.15)}});
+ if(!done){left-=v*dt/3600*14;if(left<=.04)done=6}else{done-=dt;if(done<=0){done=0;left=2.4}}
+ mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);c.style.opacity=mix;if(mix>0)draw();
+ miles+=v*dt/3600*14;$('mph').textContent=Math.round(v);$('odo').textContent=Math.floor(miles);$('trip').textContent=done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton';dial(v||held?pw:0);$('evoff').style.opacity=pw>.78?1:0;
+ // ignition self-test: the needle and speed sweep up and back once
+ if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.35)/1.3,0,1))**1.4;$('mph').textContent=Math.round(q*88);dial(q)}});
 const b=$('drive'),go=x=>{held=x;b.textContent=x?'Driving':'Hold to drive'};
 b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch{}go(true)});for(const e of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(e,()=>go(false));b.addEventListener('contextmenu',e=>e.preventDefault());
 b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(true)}});b.addEventListener('keyup',()=>go(false));
@@ -392,19 +364,10 @@ const first=new IntersectionObserver(e=>{if(e[0].isIntersecting){first.disconnec
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjamin.reyes9@icloud.com');$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('mail'))}setTimeout(()=>$('copy').textContent='Copy email',1800)};
 
-/* launch, fly, come back and land */
-{const pad=$('pad'),ship=$('ship'),btn=$('go'),W=ms=>new Promise(r=>setTimeout(r,ms));pad.querySelector('.st').style.backgroundImage=$('sky').style.backgroundImage;let busy=false;
-const puffs=n=>{if(calm)return;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='puff';pad.insertBefore(p,$('ground'));const x=(Math.random()-.5)*pad.clientWidth*.95;p.animate([{transform:'scale(.3)',opacity:.9},{transform:`translate(${x}px,${-Math.random()*46}px) scale(${1.6+Math.random()*1.8})`,opacity:0}],{duration:1500+Math.random()*1500,delay:i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}).onfinish=()=>p.remove()}};
-const say=x=>$('phase').textContent=x,num=(from,to,ms)=>{const t0=performance.now(),f=n=>{const u=clamp((n-t0)/ms,0,1);$('km').textContent=Math.round(from+(to-from)*(to>from?u*u:1-(1-u)**2))+' km';if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const fly=async()=>{if(busy)return;busy=true;btn.disabled=true;const c=$('count'),H=pad.clientHeight+260;
- if(calm){say('Landed. Reduced motion is on.');busy=false;btn.disabled=false;return}
- for(const n of[3,2,1]){btn.textContent='T minus '+n;c.textContent=n;c.animate([{opacity:0,transform:'scale(1.5)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'none',offset:.3},{opacity:0,transform:'scale(.9)'}],{duration:760,easing:'cubic-bezier(.23,1,.32,1)'});if(n===1){ship.classList.add('burn');say('Ignition');puffs(16)}await W(760)}
- btn.textContent='In flight';say('Liftoff');num(0,120,2600);pad.animate([0,2,-2,2,-1,1,0].map(x=>({transform:`translate(${x}px,${-x}px)`})),{duration:900});puffs(14);
- await ship.animate([{transform:'none'},{transform:`translateY(-${H}px)`}],{duration:2600,easing:'cubic-bezier(.6,0,.9,.55)',fill:'forwards'}).finished;ship.classList.remove('burn');say('Coming home');await W(700);
- num(120,0,3000);setTimeout(()=>{ship.classList.add('burn');say('Landing burn')},1300);setTimeout(()=>puffs(14),2300);
- await ship.animate([{transform:`translate(70px,-${H}px) rotate(9deg)`},{transform:`translate(26px,-${H*.42}px) rotate(-5deg)`,offset:.5},{transform:`translate(3px,-40px) rotate(1deg)`,offset:.84},{transform:'none'}],{duration:3000,easing:'cubic-bezier(.16,.7,.3,1)',fill:'forwards'}).finished;
- ship.classList.remove('burn');ship.getAnimations().forEach(a=>a.cancel());say('Landed');btn.textContent='Launch again';btn.disabled=false;busy=false};
-btn.onclick=fly}
+/* the rocket loads only when you get close to it */
+{const c=$('rocket'),b=$('go');let api=null,n=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
+ import('./rocket.min.js').then(m=>{api=m.launchpad(c,{calm,onState:(s,km,end)=>{$('km').textContent=km+' km';$('phase').textContent=s;if(end){b.disabled=false;b.textContent='Launch again'}}});loop(c,dt=>{api.step(dt);if(n++===2)c.classList.add('on')})}).catch(()=>{b.hidden=true;$('phase').textContent=''})},{rootMargin:'900px'});io.observe($('pad'));
+b.onclick=()=>{if(api?.launch()){b.disabled=true;b.textContent='In flight';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}
 
 /* free throws */
 {const c=$('hoop');let t=0,shot=null,made=0,streak=0,net=0;const E=()=>Math.sin(t*2.6);
