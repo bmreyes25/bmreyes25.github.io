@@ -31,7 +31,7 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').hidePo
  if(!calm)setInterval(()=>{i++;set();if(i===k.length-1)setTimeout(()=>{k.forEach(s=>s.style.transition='none');box.style.transition='none';i=0;set();box.offsetWidth;k.forEach(s=>s.style.transition='');box.style.transition=''},700)},2600)}
 
 /* the drivable dash */
-{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.6,intro=calm?9:0;
+{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.6;
 const rx=z=>70*Math.sin(z/420)+38*Math.sin(z/190+1),slope=z=>70/420*Math.cos(z/420)+38/190*Math.cos(z/190+1),rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
 const ST=['Nutwood Ave','Yorba Linda Blvd','Bastanchury Rd','Chapman Ave'];
 const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.93,hz=-h*.02,back=150,a=Math.atan(slope(s)),ca=Math.cos(a),sa=Math.sin(a),x0=rx(s),k=h/122;
@@ -48,24 +48,42 @@ const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.93,hz=-h*.02,back=150,a=Math.atan
  const main=o=>{const p=[];for(let z=Math.floor((s-100)/22)*22+1900;z>s-110;z-=22)p.push([o,z,1,0]);return p},cross=(z,o)=>{const p=[];for(let x=-720;x<=720;x+=40)p.push([x,z+o,0,1]);return p};
  for(let i=i1;i>=i0;i--){for(const o of[-9,11]){road(cross(i*C,o),8.5,'#3a5cb4');road(cross(i*C,o),6.8,'#7db4ec')}}
  for(const o of[-25,0]){road(main(o),10.5,'#3a5cb4');road(main(o),8.4,'#7db4ec')}
- road(main(0).filter(p=>p[1]>s-4),4.6,'#1f93ee');
+ road(main(0).filter(p=>p[1]>s-4),5,'#35cfe0');
  for(let z=Math.floor(s/26)*26+900;z>s-90;z-=26)for(const o of[-25])quad([P(o-.5,z),P(o+.5,z),P(o+.5,z+12),P(o-.5,z+12)],'#cfe6ff');
  const f=g.createLinearGradient(0,0,0,h*.34);f.addColorStop(0,'#1c2968f0');f.addColorStop(1,'#1c296800');g.fillStyle=f;g.fillRect(0,0,w,h*.34);
  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
- for(let i=i0+1;i<=i0+3;i++){const z=i*C,q=P(-150,z+2),l=P(0,z+26);if(q&&q[1]>h*.16&&q[1]<h*.95&&q[0]>w*.1){const fs=clamp(15.5*k*(.62+q[1]/h*.5),10,21);g.font=`600 ${fs}px Dash,${FONT}`;g.strokeStyle='#24398f';g.lineWidth=fs*.24;const n=ST[((i%4)+4)%4];g.strokeText(n,q[0],q[1]);g.fillStyle='#fff';g.fillText(n,q[0],q[1])}
+ for(let i=i0+1;i<=i0+3;i++){const z=i*C,q=P(-150,z+2),l=P(0,z+26);if(q&&q[1]>h*.16&&q[1]<h*.95&&q[0]>w*.1){const fs=clamp(15.5*k*(.62+q[1]/h*.5),10,21);g.font=`600 ${fs}px Dash,${FONT}`;g.strokeStyle='#24398f';g.lineWidth=fs*.24;const n=ST[((i%4)+4)%4];const tw=g.measureText(n).width/2;q[0]=Math.max(q[0],w*.115+tw+(q[1]/h<.35?w*.03:0));g.strokeText(n,q[0],q[1]);g.fillStyle='#fff';g.fillText(n,q[0],q[1])}
   if(l&&l[1]>h*.2&&l[1]<h*.72){const u=clamp(l[1]/h,.3,.8)*k*13;g.fillStyle='#fff';g.beginPath();g.roundRect(l[0]-u*.5,l[1]-u*1.7,u,u*1.75,u*.28);g.fill();g.fillStyle='#22337e';g.beginPath();g.roundRect(l[0]-u*.36,l[1]-u*1.55,u*.72,u*1.46,u*.2);g.fill();['#ff6a5e','#ffc84a','#57e08a'].forEach((q,n)=>{g.fillStyle=q;g.beginPath();g.arc(l[0],l[1]-u*(1.3-n*.47),u*.17,0,7);g.fill()})}}
  const p=P(0,s);g.save();g.translate(...p);g.scale(k*.86,k*.86);g.fillStyle='#8fc0ff38';g.beginPath();g.ellipse(0,2,34,24,0,0,7);g.fill();g.beginPath();g.moveTo(0,-15);g.quadraticCurveTo(6,-4,15,9);g.quadraticCurveTo(16,14,10,13.5);g.quadraticCurveTo(0,8.500,-10,13.5);g.quadraticCurveTo(-16,14,-15,9);g.quadraticCurveTo(-6,-4,0,-15);g.closePath();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#4fcfc6';g.fill();g.restore()};
-const dial=p=>{$('needle').setAttribute('transform',`rotate(${p>0?p*180:Math.max(-22,p*42)} 1080 945)`);$('gc').style.opacity=clamp(-p*1.7,0,.85)};
-loop(c,dt=>{boot-=dt;if(intro<1.7){v=0;pw=0}
- // hold: throttle eases in and the white needle climbs. let go: the motor charges the battery until it settles at a cruise
- const idle=calm?0:20,want=done?-.7:held?.94:v>idle+1.5?-.55:v<idle-1?.24:idle?.1:0;pw+=(want-pw)*Math.min(1,dt*(held?.32:2.4));
- if(held||done||v>idle+1.5)v+=((pw>0?pw*11.5:pw*15)-v*v*.00068)*dt;else v+=(idle-v)*Math.min(1,dt*.55);v=clamp(v,0,112);if(done&&v<.6)v=0;s+=v*1.5*dt;
- if(!done){left-=v*dt/3600*14;if(left<=.04)done=6}else{done-=dt;if(done<=0){done=0;left=2.4}}
- mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);c.style.opacity=mix;if(mix>0)draw();
- miles+=v*dt/3600*14;$('mph').textContent=Math.round(v);$('odo').textContent=Math.floor(miles);$('trip').textContent=done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton';dial(v||held?pw:0);$('evoff').style.opacity=pw>.78?1:0;
- // ignition self-test: the needle and speed sweep up and back once
- if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.35)/1.3,0,1))**1.4;$('mph').textContent=Math.round(q*88);dial(q)}});
-const b=$('drive'),go=x=>{held=x;b.textContent=x?'Driving':'Hold to drive'};
+// The gauge, matched to video of the real one: the needle rests on the white line, climbs into POWER,
+// drops into CHARGE, drags a white trail along the outer edge and lights the marks around it.
+const at=(id,k,v)=>$(id).setAttribute(k,v),op=(id,v)=>$(id).style.opacity=v;let ev=1,eng=false,park=true,tm=0;const b=$('drive');
+const dial=p=>{const d=p>0?p*180:p*19,m=Math.round(d);at('needle','transform',`rotate(${d.toFixed(2)} 912 410)`);
+ at('trp','stroke-dasharray',`${Math.max(0,d).toFixed(2)} 999`);at('trc','stroke-dasharray',`${Math.max(0,-d).toFixed(2)} 999`);
+ at('hb','transform',`rotate(${m} 912 410)`);at('hg','transform',`rotate(${m} 912 410)`);at('hb','opacity',clamp(d/7,0,1).toFixed(2));at('hg','opacity',clamp(-d/3,0,1).toFixed(2))};
+const evbar=()=>{const e=ev*39,n=Math.floor(Math.max(0,e));at('evu','stroke-dasharray',`${e.toFixed(1)} 999`);at('evs','stroke-dasharray',`${Math.min(30,e).toFixed(1)} 999`);at('evt','stroke-dasharray',n?'.5 .5 '.repeat(n).trim()+' 0 999':'0 999');op('ev',ev<.02?0:1);op('evl',eng?0:1)};
+// factory page: a compass that turns with the road
+const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const compass=()=>{const[g,w,h]=fit($('fac')),k=w/488,cx=w*.503,cy=h*.55,hd=337+Math.atan(slope(s))*57.3*1.6;g.lineCap='round';
+ g.strokeStyle='#8f93b8';g.lineWidth=1.3*k;g.beginPath();const vy=-150*k,yt=h*.16,yb=h*.98,sc=y=>(y-vy)/(yb-vy);for(let i=-5;i<=5;i++){const x=i*44*k;g.moveTo(cx+x*sc(yt),yt);g.lineTo(cx+x,yb)}for(let i=0;i<7;i++){const y=yt+(yb-yt)*(i/6.4)**1.45,r=232*k*sc(y);g.moveTo(cx-r,y);g.lineTo(cx+r,y)}g.stroke();
+ // a flat steel ring: rims with a bright front edge, grey ticks, white E S W marks and a tall red north
+ const F=.45,E=(r,dy=0)=>{g.beginPath();g.ellipse(cx,cy+dy*k,r*k,r*F*k,0,0,7)},met=(a,b)=>{const m=g.createLinearGradient(cx-105*k,0,cx+105*k,0);[[0,a],[.18,b],[.34,'#77788a'],[.5,b],[.68,'#77788a'],[.84,b],[1,a]].forEach(q=>m.addColorStop(...q));return m};
+ E(105,9);g.fillStyle='#0009';g.fill();E(104,7);g.fillStyle=met('#4b4c5c','#f4f4f8');g.fill();E(104);g.fillStyle='#34333f';g.fill();const f=g.createLinearGradient(0,cy-46*k,0,cy+46*k);f.addColorStop(0,'#24232e');f.addColorStop(1,'#45444f');g.fillStyle=f;g.fill();g.strokeStyle='#fbfaf5';g.lineWidth=2.6*k;g.stroke();
+ g.save();E(65);g.clip();g.fillStyle=met('#5a5b6b','#fff');g.fill();E(65,7);g.fillStyle='#1c1b25';g.fill();g.restore();E(65);g.strokeStyle='#fbfaf5';g.lineWidth=2.4*k;g.stroke();
+ g.save();g.translate(cx,cy);g.scale(k,k*F);g.rotate(-hd*Math.PI/180);for(let i=0;i<16;i++){g.save();g.rotate(i*Math.PI/8);if(!i){g.beginPath();g.moveTo(0,-103);g.lineTo(15,-64);g.lineTo(-15,-64);g.closePath();const n=g.createLinearGradient(0,-103,0,-64);n.addColorStop(0,'#8a0f16');n.addColorStop(1,'#ee2a34');g.fillStyle=n;g.fill();g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke()}else if(i%4===0){g.fillStyle='#fff';g.beginPath();g.moveTo(0,-93);g.lineTo(6.500,-77);g.lineTo(-6.500,-77);g.closePath();g.fill()}else{g.fillStyle='#c9c9d2';g.fillRect(-2,-92,4,16)}g.restore()}g.restore();
+ g.fillStyle='#fbfaf5';g.font=`600 ${34*k}px Dash,${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(DIR[Math.round(((hd%360)+360)%360/22.5)%16],cx,cy+2*k)};
+const shift=x=>{park=x;op('gp',x?1:0);op('gd',x?0:1);op('brk',x?1:0)};shift(true);
+loop(c,dt=>{boot-=dt;tm+=dt;if(held&&park&&!done)shift(false);
+ // hold: power builds and the needle climbs. let go: it drops below the line, the motor charges the battery and the car slows to a stop
+ const want=held&&!done?.8:v>.4?-clamp(.3+v/55,0,1):0;pw+=(want-pw)*Math.min(1,dt*(want>0?(pw<0?3:.42):want<0?3.2:5));if(!held&&v<=.4&&Math.abs(pw)<.004)pw=0;
+ v=clamp(v+(held&&!done?pw*17-v*v*.0007:v>0?-(3.5+Math.max(0,-pw)*11):0)*dt,0,112);if(!held&&v<.35)v=0;s+=v*1.5*dt;
+ if(pw*180>39)eng=true;else if(pw<-.12||v===0&&!held)eng=false;ev=calm?+!eng:clamp(ev+(eng?-3.2:2.2)*dt,0,1);
+ if(!done){left-=v*dt/3600*14;if(left<=.04)done=7}else{done-=dt;if(v===0&&!park)shift(true);if(done<=0){done=0;left=2.4}}
+ mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);c.style.opacity=mix;op('fac',1-mix);if(mix>0)draw();if(mix<1)compass();
+ miles+=v*dt/3600*14;$('mph').textContent=Math.round(v);$('odo').textContent=Math.floor(miles);$('trip').textContent=done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton';dial(pw);evbar();op('amw',clamp((pw-.22)*2.6,0,.9)); // side lights: green when gentle, white when pushed hard
+
+ const say=held?'Let go to slow down':v>0?'Slowing down':'Hold to drive';if(b.textContent!==say)b.textContent=say});
+const go=x=>{held=x};
 b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch{}go(true)});for(const e of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(e,()=>go(false));b.addEventListener('contextmenu',e=>e.preventDefault());
 b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(true)}});b.addEventListener('keyup',()=>go(false));
 const pick=x=>{link=x;boot=0;$('link').setAttribute('aria-pressed',x);$('stock').setAttribute('aria-pressed',!x)};$('link').onclick=()=>pick(true);$('stock').onclick=()=>pick(false);
