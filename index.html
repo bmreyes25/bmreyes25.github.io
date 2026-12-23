@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://bmreyes25.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://bmreyes25.github.io/"><meta property="og:title" content="Benjamin Reyes | Electrical Engineering Student">
 <meta property="og:description" content="Electrical engineering student at Cal State Fullerton. I put live iPhone maps behind my car’s steering wheel.">
-<meta property="og:image" content="https://bmreyes25.github.io/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, beside a car instrument cluster showing a live map"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<meta property="og:image" content="https://bmreyes25.github.io/share-card-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M16 6l8 20-8-5-8 5z' fill='%233b8bff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,10 +56,10 @@ nav div{display:flex;gap:26px;margin-inline:auto}nav div a{text-decoration:none;
 </style>
 <nav class="glass wrap" aria-label="Main">
   <a href="#top"><b>Benjamin Reyes</b></a>
-  <div><a href="#claritylink">ClarityLink</a><a href="#mousetrade">Mouse Trade</a><a href="#bot">Trading bot</a><a href="#contact">Contact</a></div>
+  <div><a href="#claritylink">ClarityLink</a><a href="#mousetrade">Mouse Trade</a><a href="#bot">Trading bot</a><a href="#me">About me</a><a href="#contact">Contact</a></div>
   <a class="btn" href="#resume">Resume</a><button class="btn" id="mb" popovertarget="menu">Menu</button>
 </nav>
-<div id="menu" popover aria-label="Sections"><a href="#claritylink">ClarityLink</a><a href="#mousetrade">Mouse Trade</a><a href="#bot">Trading bot</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div>
+<div id="menu" popover aria-label="Sections"><a href="#claritylink">ClarityLink</a><a href="#mousetrade">Mouse Trade</a><a href="#bot">Trading bot</a><a href="#resume">Resume</a><a href="#me">About me</a><a href="#contact">Contact</a></div>
 
 <style>
 #top{padding:clamp(28px,4vw,44px) 0 0}
@@ -69,33 +69,49 @@ h1>span:last-child{text-align:right}
 .roll span{display:block;line-height:1.16;width:max-content;transition:transform .5s cubic-bezier(.6,0,.2,1)}
 #dash{margin-top:clamp(20px,2.2vw,32px);perspective:1400px}
 @media(prefers-reduced-motion:no-preference){#dash{animation:rise 1.3s .1s var(--out) both}h1>span{animation:line 1s var(--out) both}h1>span+span{animation-delay:.12s}#ctl{animation:line .9s .55s var(--out) both}@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.92)}}@keyframes line{from{opacity:0;transform:translateY(.4em);filter:blur(10px)}}}
-#pod{position:relative;width:min(100%,112vh);max-width:1040px;margin:auto;container-type:inline-size;transition:transform .25s ease-out}
+#pod{position:relative;width:min(100%,122vh);max-width:1180px;margin:auto;container-type:inline-size;transition:transform .25s ease-out}
 #pod svg{pointer-events:none;display:block;width:100%;overflow:visible;font-family:"Inter Tight",system-ui,sans-serif}
-#pod svg text{fill:#fff}#pod .dim{fill:#b2b3bf}#pod .ln{fill:none}
-#map{position:absolute;left:28%;width:44%;top:43.5%;height:37.5%;border-radius:4cqw 4cqw 1cqw 1cqw}
+#pod svg text{fill:#fff}#pod .grn{fill:#7df02a}#pod .ln{fill:none}#pod .glo{filter:url(#soft)}#ev,#brake,.lamp{transition:opacity .3s ease}.test{opacity:0}#pod text{font-variant-numeric:tabular-nums}
+#map{position:absolute;left:33.1%;width:34.2%;top:46.4%;height:36.4%;border-radius:2.6cqw 3cqw 0 0;-webkit-mask:linear-gradient(#0000,#000 7% 95%,#0000);mask:linear-gradient(#0000,#000 7% 95%,#0000)}
 #ctl{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:34px}
 #drive{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-width:170px}
 .seg{display:flex;padding:4px;border-radius:99px}.seg button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft);font:600 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}.seg{position:relative}.seg button{position:relative;z-index:1;transition:color .2s ease}.seg [aria-pressed=true]{color:#fff}.seg i{position:absolute;left:0;top:4px;height:44px;border-radius:99px;background:#ffffff24;transition:transform .25s var(--inout),width .25s var(--inout)}
 #hi{max-width:36em;margin:26px auto 0;text-align:center;font-size:clamp(18px,1.9vw,21px);text-wrap:balance}#hi+p{text-align:center;margin-top:10px}
-@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#dash{overflow-x:clip;margin-inline:-20px}#pod{width:170vw;max-width:none;margin-left:-35vw}}
+@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#dash{overflow-x:clip;margin-inline:-20px}#pod{width:184vw;max-width:none;margin-left:-42vw}}
 </style>
 <header id="top" class="wrap">
   <h1 aria-label="Benjamin Reyes. I build for cars, iPhones and markets."><span aria-hidden="true">Benjamin<br>Reyes</span><span aria-hidden="true">I build for<br>(<span class="roll" id="roll"><span>cars</span><span>iPhones</span><span>markets</span><span>cars</span></span>)</span></h1>
-  <div id="dash"><div id="pod"><svg viewBox="0 0 1000 430" aria-hidden="true">
-    <defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9ebf2"/><stop offset="1" stop-color="#5d6070"/></linearGradient><radialGradient id="well" cx=".5" cy="0" r="1"><stop stop-color="#14151d"/><stop offset="1" stop-color="#030305"/></radialGradient><radialGradient id="halo"><stop stop-color="#1f49ff" stop-opacity=".5"/><stop offset="1" stop-color="#1f49ff" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="500" cy="270" rx="520" ry="270" fill="url(#halo)"/>
-    <path d="M208 300A292 292 0 0 1 736 128L900 140Q982 160 982 262V372Q982 402 950 402H880Q864 402 850 392L772 336V400Q772 424 748 424H252Q228 424 228 400V336L150 392Q136 402 120 402H50Q18 402 18 372V262Q18 170 100 150L190 136L262 132A292 292 0 0 0 208 300Z" fill="url(#well)"/>
-    <g class="ln" stroke="url(#rim)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M206 316A294 294 0 0 1 742 132L892 140Q982 158 982 262V372Q982 402 950 402H880Q864 402 850 392L776 334"/><path d="M224 334L150 392Q136 402 120 402H50Q18 402 18 372V262Q18 170 100 150L196 136"/></g>
-    <g class="ln" stroke="#e8e8ee" stroke-width="7" stroke-linecap="butt"><path class="bar" d="M48 268h50"/><path class="bar" d="M48 279h50"/><path class="bar" d="M48 290h50"/><path class="bar" d="M48 301h50"/><path class="bar" d="M48 312h50"/><path class="bar" d="M48 323h50"/><path class="bar" d="M48 334h50"/><path class="bar" d="M48 345h50"/><path class="bar" d="M48 356h50"/><path class="bar" d="M48 367h50"/><path class="bar" d="M48 378h50"/><path class="bar" d="M902 268h50"/><path class="bar" d="M902 279h50"/><path class="bar" d="M902 290h50"/><path class="bar" d="M902 301h50"/><path class="bar" d="M902 312h50"/><path class="bar" d="M902 323h50"/><path class="bar" d="M902 334h50"/><path class="bar" d="M902 345h50"/><path class="bar" d="M902 356h50"/><path class="bar" d="M902 367h50"/><path class="bar" d="M902 378h50"/></g>
-    <path class="ln" d="M112 385V322L172 250" stroke="#8dff1f" stroke-width="5"/><path class="ln" d="M888 385V322L828 250" stroke="#fff" stroke-width="5"/>
-    <text x="73" y="250" font-size="17" text-anchor="middle" class="dim">Battery</text><text x="927" y="250" font-size="17" text-anchor="middle" class="dim">Fuel</text>
-    <g font-weight="600"><text id="gear" x="248" y="58" font-size="38" text-anchor="middle" style="fill:#ff4a3d">P</text><text x="248" y="86" font-size="17" text-anchor="middle" style="fill:#8dff1f">Ready</text></g>
-    <path class="ln" d="M221.0 300.0A279 279 0 0 1 779.0 300.0" stroke="#2a45ff" stroke-width="2.5"/><path class="ln" d="M234.0 300.0A266 266 0 0 1 766.0 300.0" stroke="#ffffff1c" stroke-width="16" stroke-dasharray="1.5 3.5" stroke-linecap="butt"/>
-    <path class="ln" d="M252.0 300.0A248 248 0 0 1 748.0 300.0" stroke="#141d5c" stroke-width="15" stroke-linecap="butt"/><path id="gb" class="ln" d="M252.0 300.0A248 248 0 0 1 748.0 300.0" pathLength="100" stroke="#1f3dff" stroke-width="15" stroke-linecap="butt" stroke-dasharray="0 200"/>
-    <path class="ln" d="M252 300A248 248 0 0 0 271 395" stroke="#24401a" stroke-width="15" stroke-linecap="butt"/><path id="gc" class="ln" d="M252 300A248 248 0 0 0 271 395" pathLength="100" stroke="#8dff1f" stroke-width="15" stroke-linecap="butt" stroke-dasharray="0 200"/>
-    <g class="ln" stroke="#fff" stroke-width="7" stroke-linecap="butt"><path d="M281.8 174.0L257.5 160.0"/><path d="M374.0 81.8L360.0 57.5"/><path d="M500.0 48.0L500.0 20.0"/><path d="M626.0 81.8L640.0 57.5"/><path d="M718.2 174.0L742.5 160.0"/><path d="M752.0 300.0L780.0 300.0"/><path d="M248.0 300.0L220.0 300.0"/></g>
-    <text id="mph" x="520" y="160" font-size="104" font-weight="600" text-anchor="middle" letter-spacing="-3">0</text><text x="592" y="160" font-size="26">mph</text>
-    <text id="odo" x="500" y="394" font-size="24" text-anchor="middle">168,378 miles</text><text x="640" y="394" font-size="24" text-anchor="middle">50°F</text><text x="352" y="394" font-size="24" text-anchor="middle">EV</text></svg>
+  <div id="dash"><div id="pod"><svg viewBox="0 0 1240 470" aria-hidden="true">
+    <defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9d4cb"/><stop offset=".4" stop-color="#77716a"/><stop offset=".72" stop-color="#3b3a3e"/><stop offset="1" stop-color="#c4c2c4"/></linearGradient>
+    <radialGradient id="well" cx=".5" cy="0" r="1.1"><stop stop-color="#1a1b25"/><stop offset=".7" stop-color="#07070a"/></radialGradient><radialGradient id="face" cx=".5" cy=".75" r=".8"><stop stop-color="#1b1d2e"/><stop offset="1" stop-color="#060609"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#1f49ff" stop-opacity=".55"/><stop offset="1" stop-color="#1f49ff" stop-opacity="0"/></radialGradient><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fc411"/><stop offset="1" stop-color="#b4ff4a"/></linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <ellipse cx="620" cy="290" rx="620" ry="280" fill="url(#halo)"/>
+    <path d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300V331Z" fill="url(#well)" stroke="none"/><path class="ln" d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300" stroke="url(#rim)" stroke-width="9" stroke-linejoin="round"/><path class="ln" d="M322 331H274L202 420Q195 428 184 428H50Q24 428 24 402V304Q24 264 54 240L110 197Q124 186 142 186H300" stroke="#0008" stroke-width="2"/>
+    <path class="ln glo" d="M9 392Q2 300 50 226" stroke="#27e06a" stroke-width="4" stroke-linecap="round"/>
+    <g class="ln" stroke="#eef0f6" stroke-width="8"><path class="bar" d="M46 300H104"/><path class="bar" d="M46 311H104"/><path class="bar" d="M46 322H104"/><path class="bar" d="M46 333H104"/><path class="bar" d="M46 344H104"/><path class="bar" d="M46 355H104"/><path class="bar" d="M46 366H104"/><path class="bar" d="M46 377H104"/><path class="bar" d="M46 388H104"/><path class="bar" d="M46 399H104"/></g><path class="ln" d="M218 224H180L124 286Q116 295 116 307V398H160M116 312H150" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ln" d="M180 234L132 288Q125 296 125 308V388" stroke="#8dff1f" stroke-width="5"/>
+    <text x="228" y="232" font-size="24" font-weight="600" text-anchor="start">F</text><text x="170" y="406" font-size="24" font-weight="600" text-anchor="start">L</text>
+    <g class="ln" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><g transform="translate(170 312)"><path d="M0 8h30v20H0zM5 8V3h6v5M19 8V3h6v5M5 18h7M18 18h7M21.500 14.500v7"/><path d="M34 13v19H7M38 17v19H12" opacity=".6"/></g></g><path d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940V331Z" fill="url(#well)" stroke="none"/><path class="ln" d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940" stroke="url(#rim)" stroke-width="9" stroke-linejoin="round"/><path class="ln" d="M918 331H966L1038 420Q1045 428 1056 428H1190Q1216 428 1216 402V304Q1216 264 1186 240L1130 197Q1116 186 1098 186H940" stroke="#0008" stroke-width="2"/>
+    <path class="ln glo" d="M1231 392Q1238 300 1190 226" stroke="#27e06a" stroke-width="4" stroke-linecap="round"/>
+    <g class="ln" stroke="#eef0f6" stroke-width="8"><path class="bar" d="M1194 300H1136"/><path class="bar" d="M1194 311H1136"/><path class="bar" d="M1194 322H1136"/><path class="bar" d="M1194 333H1136"/><path class="bar" d="M1194 344H1136"/><path class="bar" d="M1194 355H1136"/><path class="bar" d="M1194 366H1136"/><path class="bar" d="M1194 377H1136"/><path class="bar" d="M1194 388H1136"/><path class="bar" d="M1194 399H1136"/></g><path class="ln" d="M1022 224H1060L1116 286Q1124 295 1124 307V398H1080M1124 312H1090" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ln" d="M1060 234L1108 288Q1115 296 1115 308V388" stroke="#9aa0b4" stroke-width="5"/>
+    <text x="1012" y="232" font-size="24" font-weight="600" text-anchor="end">F</text><text x="1070" y="406" font-size="24" font-weight="600" text-anchor="end">E</text>
+    <g class="ln" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><g transform="translate(1032 308)"><path d="M10 30V4q0-3 3-3h11q3 0 3 3v26M7 30h23M14 6h9v8h-9zM27 15h3q3 0 3 3v6q0 3 2.500 3t2.500-3V11l-5-5"/><path d="M3 11v10l-6-5z" fill="#fff"/></g></g>
+    <path d="M296 40H420Q438 40 431 57Q344 122 312 232H296Q282 232 282 218V54Q282 40 296 40Z" fill="#23242e" opacity=".85"/><path d="M944 40H820Q802 40 809 57Q868 98 904 146H944Q958 146 958 132V54Q958 40 944 40Z" fill="#23242e" opacity=".85"/><path d="M916 164H944Q958 164 958 178V218Q958 232 944 232H930Q928 198 916 164Z" fill="#23242e" opacity=".85"/>
+    <g font-weight="600"><text id="gear" x="322" y="118" font-size="46" text-anchor="middle" style="fill:#ff4a3d">P</text><text x="322" y="150" font-size="20" text-anchor="middle" class="grn">READY</text><text id="ev" x="320" y="178" font-size="24" text-anchor="middle" font-style="italic" class="grn">EV</text><text x="856" y="78" font-size="20" text-anchor="middle" class="grn">ACC</text><text x="922" y="78" font-size="20" text-anchor="middle" class="grn">LKAS</text></g>
+    <path d="M318.0 330A302 302 0 0 1 922 330V336H990V424Q990 444 970 444H352Q332 444 326 424Q318 380 318 330Z" fill="url(#face)"/>
+    <path class="ln" d="M314.0 330.0A306 306 0 0 1 926.0 330.0" stroke="url(#rim)" stroke-width="7"/><path class="ln" d="M318.0 330.0A302 302 0 0 1 922.0 330.0" stroke="#4a56c8" stroke-width="1.5" opacity=".8"/>
+    <path class="ln glo" d="M330.0 330.0A290 290 0 0 1 910.0 330.0" stroke="#2a4bff" stroke-width="4"/><path class="ln" d="M330.0 330.0A290 290 0 0 1 910.0 330.0" stroke="#4364ff" stroke-width="3"/>
+    <path class="ln" d="M347.0 330.0A273 273 0 0 1 893.0 330.0" stroke="#ffffff2b" stroke-width="20" stroke-dasharray="1.500 3.500"/>
+    <path class="ln" d="M364.0 330.0A256 256 0 0 1 810.2 158.7" stroke="#12206e" stroke-width="15"/><path class="ln" d="M810.2 158.7A256 256 0 0 1 829.7 183.2" stroke="#2f55ff" stroke-width="15" stroke-dasharray="3 2.500"/><path class="ln" d="M832.2 186.8A256 256 0 0 1 876.0 330.0" stroke="#e9ebf5" stroke-width="15"/>
+    <path id="gb" class="ln" d="M364.0 330.0A256 256 0 0 1 876.0 330.0" pathLength="100" stroke="#2f5bff" stroke-width="15" stroke-dasharray="0 200"/>
+    <path class="ln" d="M364.0 334.5A256 256 0 0 0 386.1 434.1" stroke="#23401a" stroke-width="15"/><path id="gc" class="ln" d="M364.0 334.5A256 256 0 0 0 386.1 434.1" pathLength="100" stroke="url(#chg)" stroke-width="17" stroke-dasharray="0 200"/><path class="ln" d="M347.0 334.8A273 273 0 0 0 370.6 441.0" stroke="#ffffff24" stroke-width="20" stroke-dasharray="1.500 3.500"/>
+    <g class="ln" stroke="#fff" stroke-width="6"><path d="M878.7 222.8L896.2 215.6"/><path d="M818.0 132.0L831.4 118.6"/><path d="M727.2 71.3L734.4 53.8"/><path d="M512.8 71.3L505.6 53.8"/><path d="M422.0 132.0L408.6 118.6"/><path d="M361.3 222.8L343.8 215.6"/><path d="M620.0 54.0L620.0 30.0" stroke-width="8"/><path d="M345.1 383.4L329.4 386.5M358.6 430.3L343.7 436.1"/><path d="M318 331H386M854 331H922" stroke-width="7"/></g>
+    <g font-weight="600" font-size="17"><text transform="translate(395 322) rotate(-86)">POWER</text><text transform="translate(406 412) rotate(-101)">CHARGE</text></g>
+    <g id="needle"><path d="M314 330H396" stroke="#8fb0ff" stroke-width="12" opacity=".55" filter="url(#soft)"/><path d="M316 330H396" stroke="#fff" stroke-width="7"/></g>
+    <g font-weight="600"><text id="mph" x="690" y="207" font-size="122" text-anchor="end" letter-spacing="-4">0</text><text x="698" y="207" font-size="28" font-weight="500">mph</text></g>
+    <g font-weight="500" font-size="25"><g class="ln" stroke="#fff" stroke-width="2.400" transform="translate(452 417)"><circle r="16"/><circle r="5" fill="#fff"/><path d="M0-29l-7 9h14z" fill="#fff" stroke="none" transform="translate(0 1)"/><path d="M-11-3l-3 3 3 3M11-3l3 3-3 3M-3 11l3 3 3-3"/></g><text x="474" y="426">: Menu</text><text id="odo" x="656" y="426" text-anchor="middle">168,378 miles</text><text x="800" y="426" text-anchor="middle">50°F</text><text x="862" y="392" font-size="21">Range</text><text x="862" y="426" font-size="21"><tspan id="range" font-size="36" font-weight="600">143</tspan> miles</text></g>
+    <g class="lamp" id="lights" stroke="#22e36a" stroke-width="2.600" fill="none" transform="translate(996 262)"><path d="M-3-7q-9 0-9 7t9 7zM3-7q9 0 9 7T3 7zM-17-6l-8-3M-17 0h-9M-17 6l-8 3M17-6l8-3M17 0h9M17 6l8 3"/></g>
+    <path class="lamp test" d="M236 118l18-15v9h16v12h-16v9z" fill="#2cf07a"/><path class="lamp test" d="M1004 118l-18-15v9h-16v12h16v9z" fill="#2cf07a"/><text id="brake" x="1050" y="462" font-size="20" font-weight="600" style="fill:#ff3b30" text-anchor="middle">BRAKE</text></svg>
     <canvas id="map" role="img" aria-label="Animated instrument cluster showing a navigation map in perspective"></canvas></div></div>
   <div id="ctl"><button class="btn main" id="drive">Hold to drive</button>
     <div class="seg glass" role="group" aria-label="Dashboard version"><button id="stock" aria-pressed="false">Factory</button><button id="link" aria-pressed="true">With ClarityLink</button></div></div>
@@ -104,7 +120,7 @@ h1>span:last-child{text-align:right}
 </header>
 
 <style>#about p{font-size:clamp(28px,4.6vw,56px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:auto;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}</style>
-<section id="about" class="wrap" aria-label="About me"><p id="say">I take things that already work and find out what else they can do. My car learned a new screen. My phone runs my own trading app. Off the laptop, I coach basketball and work at a teen center in Walnut.</p></section>
+<section id="about" class="wrap" aria-label="About me"><p id="say">I take things that already work and find out what else they can do. My car learned a new screen. My phone runs my own trading app. Off the laptop, I coach basketball and work for City of Walnut Community Services, in the gym at the Teen Center.</p></section>
 
 <style>
 #path{margin-top:56px;padding:clamp(22px,4vw,44px)}
@@ -228,7 +244,7 @@ h1>span:last-child{text-align:right}
   <div class="duo">
     <div id="cv">
       <div><h3>California State University, Fullerton</h3><p>B.S. in Electrical Engineering, expected 2029</p></div>
-      <div><h3>City of Walnut</h3><p>Community Services Recreation Leader I, May 2026 to present</p><p>Coach youth basketball, staff the Teen Center, and help run summer day camps and community events.</p></div>
+      <div><h3>City of Walnut</h3><p>Community Services Recreation Leader I, May 2026 to present</p><p>Work in the gym at the Teen Center, coach youth basketball, and help run summer day camps and community events.</p></div>
       <div><h3>Family IT and Mac repair</h3><p>The family’s go-to for tech questions. I repair computers, mostly Macs, including battery, screen and trackpad replacements.</p></div>
       <div><h3>Home security and HomeKit server</h3><p>A self-hosted Scrypted server that brings Tuya and Ring cameras into one home-monitoring system and the Apple Home app.</p></div>
       <div><h3>Certifications</h3><ul id="certs"><li><span>Azure AI Fundamentals, Microsoft</span><span>Oct 2026</span></li><li><span>Introduction to Modern AI, Cisco</span><span>Aug 2025</span></li><li><span>Networking Basics, Cisco</span><span>Aug 2025</span></li><li><span>Operating Systems Basics, Cisco</span></li></ul><p id="cred"><a href="https://www.credly.com/users/benjamin-reyes.505debe5">See badges on Credly</a></p></div>
@@ -239,13 +255,34 @@ h1>span:last-child{text-align:right}
   </div>
 </section>
 
+<style>
+#me .duo{align-items:stretch}#pad{position:relative;min-height:600px;border-radius:30px;overflow:hidden;border:1px solid var(--line);background-clip:padding-box!important;background:linear-gradient(#02030a,#050b20 55%,#13275c 84%,#3c6bb8)}
+#pad .st{position:absolute;inset:0;background-size:320px 320px;animation:none}#pad .moon{position:absolute;right:12%;top:10%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 34% 34%,#f4f3ee,#a9a9b0 62%,#5a5b66);box-shadow:0 0 60px #cfd8ff40}
+#ground{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(#0b0d14,#05060a);border-top:2px solid #2c3345}#ground::before{content:"";position:absolute;left:50%;top:-8px;width:150px;height:8px;margin-left:-75px;border-radius:4px 4px 0 0;background:#4b5366}
+#tower{position:absolute;left:calc(50% + 62px);bottom:74px;width:34px;height:290px}#ship{position:absolute;left:50%;bottom:82px;width:80px;margin-left:-40px;will-change:transform}#ship svg{display:block;width:80px;overflow:visible}
+#fire{transform-origin:40px 304px;transform:scaleY(0);opacity:0}#ship.burn #fire{opacity:1;transform:none;transition:transform .5s var(--out),opacity .2s ease;animation:flick .09s linear infinite alternate}@keyframes flick{to{transform:scale(.92,1.14)}}
+.puff{position:absolute;bottom:64px;left:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(circle,#ffffffb0,#c9d4f000 70%);pointer-events:none}
+#go{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);min-width:170px}#count{position:absolute;inset:0 0 auto;top:30%;text-align:center;font-size:120px;font-weight:600;letter-spacing:-.05em;opacity:0;pointer-events:none}
+#alt{position:absolute;left:22px;top:20px;font-size:15px;color:#d5dcf2;font-variant-numeric:tabular-nums}#alt b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;color:#fff}
+#likes{display:flex;flex-direction:column;justify-content:center}#likes li{padding:26px 0;border-top:1px solid var(--line)}#likes li:first-child{border-top:0}#likes h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1}#likes p{color:var(--soft);font-size:18px;margin-top:10px;max-width:30em}
+@media(max-width:760px){#pad{min-height:540px}#tower{height:250px}}
+</style>
+<section id="me" class="wrap">
+  <h2>Get to know me</h2>
+  <div class="duo"><div id="pad"><div class="st"></div><div class="moon"></div><p id="alt"><b id="km">0 km</b><span id="phase">On the pad</span></p><div id="count" aria-hidden="true"></div>
+    <svg id="tower" viewBox="0 0 34 290" preserveAspectRatio="none" fill="none" stroke="#56617c" stroke-width="2.500" aria-hidden="true"><path d="M4 0V290M30 0V290M4 0H30M4 0L30 41 4 82 30 123 4 164 30 205 4 246 30 290M4 60H-30M4 190H-30"/></svg>
+    <div id="ship"><svg viewBox="0 0 80 306" aria-hidden="true"><defs><linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#5b606c"/><stop offset=".22" stop-color="#f3f5fa"/><stop offset=".45" stop-color="#b9bfcc"/><stop offset=".8" stop-color="#4d525e"/><stop offset="1" stop-color="#23262e"/></linearGradient><linearGradient id="dk" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#30343e"/><stop offset=".3" stop-color="#767d8c"/><stop offset="1" stop-color="#14161b"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#9fd0ff"/><stop offset=".6" stop-color="#ff9a4a"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></linearGradient></defs><path id="fire" d="M24 304Q14 372 40 450 66 372 56 304z" fill="url(#fl)"/><path d="M22 250L4 288V300L24 286zM58 250L76 288V300L56 286z" fill="url(#dk)"/><path d="M40 0C52 18 60 44 60 74V292H20V74C20 44 28 18 40 0Z" fill="url(#st)"/><path d="M40 0C46 9 51 20 54.500 32H25.500C29 20 34 9 40 0Z" fill="#3b8bff"/><path d="M20 118H60V130H20z" fill="#14161b"/><path d="M20 84H60M20 168H60M20 206H60M20 248H60" stroke="#0004" stroke-width="1.500"/><circle cx="40" cy="62" r="8" fill="#0b1424" stroke="#dfe4ee" stroke-width="3"/><circle cx="38" cy="60" r="2.500" fill="#8fc0ff"/><path d="M26 292H54L58 306H22z" fill="url(#dk)"/></svg></div>
+    <div id="ground"></div><button class="btn main" id="go">Launch</button></div>
+  <ul id="likes"><li><h3>Tesla and everything electric</h3><p>I love Tesla and EVs. My own car is a plug-in hybrid, and I’ve already changed what its dashboard can do.</p></li><li><h3>Rockets, SpaceX and Starship</h3><p>I love rockets, especially the kind that fly back and land. Press launch.</p></li><li><h3>How computers and AI work</h3><p>I’m always learning more about what’s going on underneath, from the hardware up.</p></li><li><h3>Whatever’s new in tech</h3><p>If something new comes out, I want to know how it works.</p></li></ul></div>
+</section>
+
 <style>#contact{text-align:center;padding-bottom:60px}#mail{font-size:clamp(20px,3.6vw,40px);letter-spacing:-.03em;margin-top:34px}#mail a{text-decoration-thickness:1px;text-underline-offset:.2em}#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 90px}</style>
 <section id="contact" class="wrap">
   <h2>You’ve arrived</h2>
   <p class="lede">I’m looking for an engineering internship. If you have one, or just want to talk about the car, say hi.</p>
   <p id="mail"><a href="mailto:benjamin.reyes9@icloud.com">benjamin.reyes9@icloud.com</a></p>
   <div class="row"><button class="btn main" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/benjamin-reyes-41a269458">LinkedIn</a><a class="btn" href="https://github.com/bmreyes25">GitHub</a><a class="btn" href="#top">Drive again</a></div>
-  <p class="note">Benjamin Reyes, 2026. Not affiliated with Honda, Apple, Charles Schwab or Robinhood.</p>
+  <p class="note">Benjamin Reyes, 2026. Not affiliated with Honda, Apple, Charles Schwab, Robinhood, Tesla or SpaceX.</p>
 </section>
 
 <script>
@@ -282,7 +319,7 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').hidePo
  if(!calm)setInterval(()=>{i++;set();if(i===k.length-1)setTimeout(()=>{k.forEach(s=>s.style.transition='none');box.style.transition='none';i=0;set();box.offsetWidth;k.forEach(s=>s.style.transition='');box.style.transition=''},700)},2600)}
 
 /* the drivable dash */
-{const c=$('map');let miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.7,intro=calm?9:0;
+{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.7,intro=calm?9:0;
 const rx=z=>80*Math.sin(z/420)+46*Math.sin(z/190+1),slope=z=>80/420*Math.cos(z/420)+46/190*Math.cos(z/190+1),rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
 const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.62,hz=h*.2,U=clamp(h/200,.6,1.1),back=150,a=Math.atan(slope(s)),ca=Math.cos(a),sa=Math.sin(a),x0=rx(s);
  // offset from the route + distance along it + height -> screen
@@ -305,11 +342,15 @@ const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.62,hz=h*.2,U=clamp(h/200,.6,1.1),
   for(let n=0;n<16;n++){const b=n*Math.PI/8-a*2-Math.PI/2,c1=Math.cos(b),s1=Math.sin(b);if(n){g.lineWidth=1.2;g.beginPath();g.moveTo(cx+c1*rx1*.93,cy+s1*ry*.93);g.lineTo(cx+c1*rx1*.8,cy+s1*ry*.8);g.stroke()}else{g.fillStyle='#ff3b30';g.beginPath();g.moveTo(cx+c1*rx1*1.02,cy+s1*ry*1.02);g.lineTo(cx+Math.cos(b-.16)*rx1*.76,cy+Math.sin(b-.16)*ry*.76);g.lineTo(cx+Math.cos(b+.16)*rx1*.76,cy+Math.sin(b+.16)*ry*.76);g.fill()}}
   g.fillStyle='#0b0c12';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,rx1*.66,ry*.66,0,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.font=`600 ${Math.max(15,24*U)}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(['WNW','NW','NNW','N','NNE','NE','ENE'][clamp(Math.round(a*2/(Math.PI/8)),-3,3)+3],cx,cy);g.restore()}};
 const arc=(e,p)=>e.setAttribute('stroke-dasharray',`${p<.5?0:p} 200`);
-loop(c,dt=>{boot-=dt;if(intro<1.7)v=0;const cruise=calm?0:22,t=done?0:held?88:cruise;const acc=held&&!done?clamp((92-v)/26,0,1):v>t+1?-.4:t?.18:0;v+=(t-v)*Math.min(1,dt*(held?.9:.7));if(v<.3)v=0;s+=v*1.5*dt;
+const dial=p=>{$('needle').setAttribute('transform',`rotate(${p>0?p*180:Math.max(-23,p*42)} 620 330)`);arc($('gb'),Math.max(0,p)*100);arc($('gc'),Math.min(1,Math.max(0,-p*1.8))*100)};
+loop(c,dt=>{boot-=dt;if(intro<1.7){v=0;pw=0}
+ // hold: throttle eases in and the white needle climbs. let go: the motor charges the battery until it settles at a cruise
+ const idle=calm?0:20,want=done?-.7:held?.94:v>idle+1.5?-.55:v<idle-1?.24:idle?.1:0;pw+=(want-pw)*Math.min(1,dt*(held?.32:2.4));
+ if(held||done||v>idle+1.5)v+=((pw>0?pw*11.5:pw*15)-v*v*.00068)*dt;else v+=(idle-v)*Math.min(1,dt*.55);v=clamp(v,0,112);if(done&&v<.6)v=0;s+=v*1.5*dt;
  if(!done){left-=v*dt/3600*14;if(left<=.04){done=4.5}}else{done-=dt;if(done<=0){done=0;left=2.4}}
- mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.2,0,1);draw();$('mph').textContent=Math.round(v);miles+=v*dt/3600*14;$('odo').textContent=Math.floor(miles).toLocaleString('en-US')+' miles';$('gear').textContent=v?'D':'P';$('gear').style.fill=v?'#fff':'#ff4a3d';const w=Math.abs(acc)*100;arc($('gb'),acc>0?w:0);arc($('gc'),acc<0?w*2:0);
+ mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.2,0,1);draw();$('mph').textContent=Math.round(v);miles+=v*dt/3600*14;$('odo').textContent=Math.floor(miles).toLocaleString('en-US')+' miles';$('gear').textContent=v>.5?'D':'P';$('gear').style.fill=v?'#fff':'#ff4a3d';$('range').textContent=Math.max(0,Math.round(143-(miles-168378)));dial(v||held?pw:0);$('ev').style.opacity=pw>.78?0:1;$('brake').style.opacity=v?0:1;
  // ignition self-test: every gauge sweeps up and back once
- if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.2)/1.5,0,1))**1.4;$('mph').textContent=Math.round(q*88);arc($('gb'),q*100);arc($('gc'),q*100);document.querySelectorAll('.bar').forEach((b,i)=>b.style.opacity=(i%11)/11>1-q||intro>1.6?1:.15)}});
+ if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.2)/1.5,0,1))**1.4;$('mph').textContent=Math.round(q*88);dial(q);arc($('gc'),q*100);document.querySelectorAll('.test').forEach(e=>e.style.opacity=intro<1.4?1:0);document.querySelectorAll('.bar').forEach((b,i)=>b.style.opacity=(i%11)/11>1-q||intro>1.6?1:.15)}});
 const b=$('drive'),go=x=>{held=x;b.textContent=x?'Driving':'Hold to drive'};
 b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch{}go(true)});for(const e of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(e,()=>go(false));b.addEventListener('contextmenu',e=>e.preventDefault());
 b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(true)}});b.addEventListener('keyup',()=>go(false));
@@ -350,6 +391,20 @@ const li=[...$('feat').children];li[0].classList.add('act');if(matchMedia('(min-
 const first=new IntersectionObserver(e=>{if(e[0].isIntersecting){first.disconnect();main.trace()}},{threshold:.3});first.observe($('phone'))}
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjamin.reyes9@icloud.com');$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('mail'))}setTimeout(()=>$('copy').textContent='Copy email',1800)};
+
+/* launch, fly, come back and land */
+{const pad=$('pad'),ship=$('ship'),btn=$('go'),W=ms=>new Promise(r=>setTimeout(r,ms));pad.querySelector('.st').style.backgroundImage=$('sky').style.backgroundImage;let busy=false;
+const puffs=n=>{if(calm)return;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='puff';pad.insertBefore(p,$('ground'));const x=(Math.random()-.5)*pad.clientWidth*.95;p.animate([{transform:'scale(.3)',opacity:.9},{transform:`translate(${x}px,${-Math.random()*46}px) scale(${1.6+Math.random()*1.8})`,opacity:0}],{duration:1500+Math.random()*1500,delay:i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}).onfinish=()=>p.remove()}};
+const say=x=>$('phase').textContent=x,num=(from,to,ms)=>{const t0=performance.now(),f=n=>{const u=clamp((n-t0)/ms,0,1);$('km').textContent=Math.round(from+(to-from)*(to>from?u*u:1-(1-u)**2))+' km';if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const fly=async()=>{if(busy)return;busy=true;btn.disabled=true;const c=$('count'),H=pad.clientHeight+260;
+ if(calm){say('Landed. Reduced motion is on.');busy=false;btn.disabled=false;return}
+ for(const n of[3,2,1]){btn.textContent='T minus '+n;c.textContent=n;c.animate([{opacity:0,transform:'scale(1.5)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'none',offset:.3},{opacity:0,transform:'scale(.9)'}],{duration:760,easing:'cubic-bezier(.23,1,.32,1)'});if(n===1){ship.classList.add('burn');say('Ignition');puffs(16)}await W(760)}
+ btn.textContent='In flight';say('Liftoff');num(0,120,2600);pad.animate([0,2,-2,2,-1,1,0].map(x=>({transform:`translate(${x}px,${-x}px)`})),{duration:900});puffs(14);
+ await ship.animate([{transform:'none'},{transform:`translateY(-${H}px)`}],{duration:2600,easing:'cubic-bezier(.6,0,.9,.55)',fill:'forwards'}).finished;ship.classList.remove('burn');say('Coming home');await W(700);
+ num(120,0,3000);setTimeout(()=>{ship.classList.add('burn');say('Landing burn')},1300);setTimeout(()=>puffs(14),2300);
+ await ship.animate([{transform:`translate(70px,-${H}px) rotate(9deg)`},{transform:`translate(26px,-${H*.42}px) rotate(-5deg)`,offset:.5},{transform:`translate(3px,-40px) rotate(1deg)`,offset:.84},{transform:'none'}],{duration:3000,easing:'cubic-bezier(.16,.7,.3,1)',fill:'forwards'}).finished;
+ ship.classList.remove('burn');ship.getAnimations().forEach(a=>a.cancel());say('Landed');btn.textContent='Launch again';btn.disabled=false;busy=false};
+btn.onclick=fly}
 
 /* free throws */
 {const c=$('hoop');let t=0,shot=null,made=0,streak=0,net=0;const E=()=>Math.sin(t*2.6);
