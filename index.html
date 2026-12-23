@@ -50,11 +50,11 @@ h2.wait .w{opacity:0;transform:translateY(.45em);filter:blur(8px)}
 <style>
 nav.glass{position:sticky;top:16px;z-index:10;margin-top:16px;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 24px;border-radius:99px;backdrop-filter:blur(18px)}
 nav>a{text-decoration:none;min-height:44px;display:flex;align-items:center}
-nav b{font-weight:600;font-size:20px;letter-spacing:-.03em}
+nav a{white-space:nowrap}nav b{font-weight:600;font-size:20px;letter-spacing:-.03em}
 nav div{display:flex;gap:26px;margin-inline:auto}nav div a{text-decoration:none;color:#dcdce4;min-height:44px;display:flex;align-items:center}nav div a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 #mb{display:none;padding:0 18px}#menu{position:fixed;inset:92px 20px auto auto;margin:0;width:230px;padding:8px;color:var(--ink);background:#141418;border:1px solid var(--line);border-radius:26px;transform-origin:100% 0;opacity:0;transform:scale(.95);transition:opacity .2s var(--out),transform .2s var(--out),display .2s allow-discrete,overlay .2s allow-discrete}
 #menu:popover-open{opacity:1;transform:none}@starting-style{#menu:popover-open{opacity:0;transform:scale(.95)}}#menu a{display:block;padding:12px 16px;text-decoration:none;border-radius:18px;font-size:18px}#menu a:active{background:#ffffff1c}
-@media(max-width:760px){nav.glass div{display:none}nav.glass{gap:8px;padding-left:20px}nav .btn{padding:0 16px}nav a.btn{margin-left:auto}nav #mb{display:inline-flex}nav b{font-size:18px;white-space:nowrap}}@media(max-width:359px){nav a.btn{display:none}nav #mb{margin-left:auto}}
+@media(max-width:900px){nav.glass div{display:none}nav.glass{gap:8px;padding-left:20px}nav .btn{padding:0 16px}nav a.btn{margin-left:auto}nav #mb{display:inline-flex}nav b{font-size:18px;white-space:nowrap}}@media(max-width:359px){nav a.btn{display:none}nav #mb{margin-left:auto}}
 </style>
 <nav class="glass wrap" aria-label="Main">
   <a href="#top"><b>Benjamin Reyes</b></a>
@@ -81,7 +81,7 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 #drive{touch-action:none;min-width:200px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .seg{display:flex;padding:4px;border-radius:99px}.seg button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft);font:600 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}.seg{position:relative}.seg button{position:relative;z-index:1;transition:color .2s ease}.seg [aria-pressed=true]{color:#fff}.seg i{position:absolute;left:0;top:4px;height:44px;border-radius:99px;background:#ffffff24;transition:transform .25s var(--inout),width .25s var(--inout)}
 #hi{max-width:36em;margin:26px auto 0;text-align:center;font-size:clamp(18px,1.9vw,21px);text-wrap:balance}#hi+p{text-align:center;margin-top:10px}
-@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#pod{width:246vw;margin-left:-72.800vw}}
+@media(max-width:760px){h1{flex-direction:column;gap:14px;font-size:15.5vw}#pod{width:218vw;margin-left:-59vw}}
 </style>
 <header id="top" class="wrap">
   <h1 aria-label="Benjamin Reyes. I build for cars, iPhones and markets."><span aria-hidden="true">Benjamin<br>Reyes</span><span aria-hidden="true">I build for<br>(<span class="roll" id="roll"><span>cars</span><span>iPhones</span><span>markets</span><span>cars</span></span>)</span></h1>
@@ -201,7 +201,7 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 #tabs button{position:relative;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#fff;font:600 12px "Inter Tight",system-ui,sans-serif;cursor:pointer}#tabs svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--spring)}#tabs [aria-selected=true] svg{transform:scale(1.14)}
 #feat li{border:0;padding:0}#feat h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1}#feat p{margin-top:12px;font-size:18px;max-width:30em}
 @media(min-width:761px){#feat li{min-height:64vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s ease}#feat li.act{opacity:1}#feat li:first-child,#feat li:last-child{min-height:730px}}
-@media(max-width:760px){.duo{grid-template-columns:1fr;margin-top:44px}#stage{position:static}#phone{height:690px}#feat li{padding:22px 0;border-top:1px solid var(--line)}}
+@media(max-height:560px) and (min-width:761px){#stage{position:static!important}#feat li,#feat li:first-child,#feat li:last-child{min-height:0!important;opacity:1!important;padding:22px 0}}@media(max-width:760px){.duo{grid-template-columns:1fr;margin-top:44px}#stage{position:static}#phone{height:690px}#feat li{padding:22px 0;border-top:1px solid var(--line)}}
 </style>
 <section id="mousetrade" class="wrap">
   <h2>Mouse Trade</h2>
@@ -268,18 +268,18 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 
 <style>
 #about p{font-size:clamp(28px,4.4vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:56px auto 0;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}
-#pad{position:relative;margin-top:clamp(50px,8vw,110px);height:min(860px,92vh);min-height:640px;overflow:hidden;background:#050506 url(rocket-poster.jpg) center/cover}#pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}#pad canvas.on{opacity:1}#pad canvas:active{cursor:grabbing}
-#pad::before{content:"";position:absolute;z-index:1;inset:0 45% 0 0;background:linear-gradient(90deg,#000000d9 30%,#0000);pointer-events:none}
-#likes{position:absolute;z-index:2;left:max(20px,calc(50% - 590px));top:50%;translate:0 -50%;width:min(480px,44%);pointer-events:none}#likes li{padding:20px 0;border-bottom:1px solid #ffffff3a}#likes li:first-child{padding-top:0}#likes h3{font-size:26px;letter-spacing:-.03em;line-height:1.15}#likes p{color:#c9cad4;font-size:17px;margin-top:6px}
+#pad{position:relative;margin-top:clamp(50px,8vw,110px);height:min(860px,92vh);min-height:640px;overflow:hidden}#pad::after{content:"";position:absolute;inset:0;background:url(rocket-poster.jpg) center/cover;-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);transition:opacity .8s}#pad:has(canvas.on)::after{opacity:0}#pad canvas{-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);position:absolute;z-index:1;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}#pad canvas.on{opacity:1}#pad canvas:active{cursor:grabbing}
+#pad::before{content:"";position:absolute;z-index:1;inset:0 40% 0 0;background:linear-gradient(90deg,#000000b0 35%,#0000);pointer-events:none}
+#pad canvas{z-index:0}#pad::after{z-index:-1}#pad{isolation:isolate}#likes{position:absolute;z-index:2;left:max(20px,calc(50% - 590px));top:50%;translate:0 -50%;width:min(480px,44%);pointer-events:none}#likes li{padding:20px 0;border-bottom:1px solid #ffffff3a}#likes li:first-child{padding-top:0}#likes h3{font-size:26px;letter-spacing:-.03em;line-height:1.15}#likes p{color:#dcdde6;font-size:17px;margin-top:6px}
 #hud{position:absolute;z-index:2;right:max(20px,calc(50% - 590px));bottom:34px;display:flex;align-items:center;gap:26px}#hud p{text-align:right;font-variant-numeric:tabular-nums;color:#c9cad4;font-size:16px;line-height:1.3}#hud b{display:block;color:#fff;font-size:30px;font-weight:600;letter-spacing:-.03em}#hud .btn{min-width:150px}
-@media(max-width:760px){#pad{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;background:none}#pad canvas{position:relative;display:block;height:560px;background:#050506}#pad::before{display:none}#hud{position:static;justify-content:space-between;padding:16px 20px 0}#hud p{text-align:left}#likes{order:2;position:static;translate:none;width:auto;padding:34px 20px 0}#likes li:first-child{padding-top:20px}}
+@media(max-width:760px),(max-height:560px){#pad{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible}#pad::after{display:none}#pad canvas{position:relative;display:block;height:min(620px,82svh);min-height:min(460px,86svh)}#pad::before{display:none}#hud{position:static;justify-content:space-between;padding:16px 20px 0}#hud p{text-align:left}#likes{order:2;position:static;translate:none;width:auto;padding:34px 20px 0}#likes li:first-child{padding-top:20px}}
 </style>
 <section id="me">
   <h2>Get to know me</h2>
   <div id="about" class="wrap"><p id="say">I take things that already work and find out what else they can do. My car learned a new screen. My phone runs my own trading app. Off the laptop, I coach basketball and work for City of Walnut Community Services, in the gym at the Teen Center.</p></div>
-  <div id="pad"><canvas id="rocket" role="img" aria-label="A steel two-stage rocket on its launch pad beside a tower. Drag to turn it."></canvas>
+  <div id="pad"><canvas id="rocket" role="img" aria-label="A steel two-stage rocket named Reyes on its launch mount beside a tower with two catch arms. Drag to look around it."></canvas>
     <ul id="likes"><li><h3>Tesla, EVs and self-driving</h3><p>I love Tesla’s products, and I follow FSD and autonomy. My own car is a plug-in hybrid, and I’ve already changed what its dashboard can do.</p></li><li><h3>Apple everything</h3><p>I love Apple products. I build for the iPhone, and I repair Macs for my family.</p></li><li><h3>Rockets, SpaceX and Starship</h3><p>I love rockets, especially the kind that come home and get used again. Press launch.</p></li><li><h3>How computers and AI work</h3><p>I’m always learning more about what’s going on underneath, from the hardware up.</p></li><li><h3>Whatever’s new in tech</h3><p>If something new comes out, I want to know how it works.</p></li></ul>
-    <div id="hud"><p><b id="km">0 km</b><span id="phase">Drag to turn it</span></p><button class="btn main" id="go">Launch</button></div></div>
+    <div id="hud"><p><b id="km">0 km</b><span id="phase">Drag to look around</span></p><button class="btn main" id="go">Launch</button></div></div>
 </section>
 
 <style>#contact{text-align:center;padding-bottom:60px}#mail{font-size:clamp(20px,3.6vw,40px);letter-spacing:-.03em;margin-top:34px}#mail a{text-decoration-thickness:1px;text-underline-offset:.2em}#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 90px}</style>

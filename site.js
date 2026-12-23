@@ -126,8 +126,8 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjamin.re
 
 /* the rocket loads only when you get close to it */
 {const c=$('rocket'),b=$('go');let api=null,n=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
- import('./rocket.min.js').then(m=>{api=m.launchpad(c,{calm,onState:(s,km,end)=>{$('km').textContent=km+' km';$('phase').textContent=s;if(end){b.disabled=false;b.textContent='Launch again'}}});loop(c,dt=>{api.step(dt);if(n++===2)c.classList.add('on')})}).catch(()=>{b.hidden=true;$('phase').textContent=''})},{rootMargin:'900px'});io.observe($('pad'));
-b.onclick=()=>{if(api?.launch()){b.disabled=true;b.textContent='In flight';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}
+ import('./rocket.min.js').then(m=>{api=m.launchpad(c,{calm,onState:(s,km,end)=>{$('km').textContent=km+' km';$('phase').textContent=s;if(end)b.textContent='Launch again'}});loop(c,dt=>{api.step(dt);if(n++===2)c.classList.add('on')})}).catch(()=>{b.hidden=true;$('phase').textContent=''})},{rootMargin:'900px'});io.observe($('pad'));
+b.onclick=()=>{if(api?.busy){api.skip();return}if(api?.launch()){b.textContent='Skip ahead';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}
 
 /* free throws */
 {const c=$('hoop');let t=0,shot=null,made=0,streak=0,net=0;const E=()=>Math.sin(t*2.6);
