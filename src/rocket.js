@@ -159,8 +159,8 @@ const K={car:[[0,5],[5,5],[12,10.2],[25.6,10.2],[26,9.92],[26.45,10.03],[26.9,9.
  bp:[[IGN,0],[UP0-.5,1],[HOT,1],[SEP-.1,.12],[SEP+.3,0],[13.8,0],[14.3,.85],[15.8,.8],[16.2,0],[20.8,0],[21.4,.95],[23.6,.62],[25.2,.3],[25.7,0]],
  sy:[[SEP,Y1+8],[12.6,Y1+20],[14,Y1+42],[16,Y1+90]],ry:[[CUT,78],[33.4,33],[35.2,24.5],[36.8,17.2],[38.2,12.2],[39.6,10.25]],rx:[[CUT,-11],[33.4,-6.6],[36.4,-2.4],[38.2,-.25],[39.2,0]],rr:[[CUT,1.36],[31,1.5],[33.6,1.42],[34.9,1.32],[36.6,-.2],[37.7,.07],[38.8,0]],
  sp:[[HOT-.05,0],[SEP,1],[16,1],[16.4,0],[34.7,0],[35.3,1],[36.8,.85],[39.2,.32],[39.7,0]],km:[[UP0,0],[7,4],[9,21],[SEP,64],[14.6,92],[17,58],[19,24],[21,8],[23,2],[25.4,0],[CUT-.01,0],[CUT,41],[31,24],[33.4,11],[35.2,5],[37,1],[39,0]]};
-export async function launchpad(canvas,{onState=()=>{},calm=false}={}){
- const r=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}),small=Math.min(innerWidth,innerHeight)<700;r.toneMapping=T.ACESFilmicToneMapping;if(!small){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
+export async function launchpad(canvas,{onState=()=>{},calm=false,lite=false}={}){
+ const small=lite||Math.min(innerWidth,innerHeight)<700,r=new T.WebGLRenderer({canvas,antialias:!lite,powerPreference:small?'default':'high-performance'});r.toneMapping=T.ACESFilmicToneMapping;if(!small){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
  const rest=()=>new Promise(k=>setTimeout(k,16)); // hand the page back between heavy steps
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(19,1,1,3000);sc.environment=daylight(r);await rest();const world=new T.Group();sc.add(world);
  const key1=new T.DirectionalLight(0xffdcc0,1.5);key1.position.set(-9,11,10);sc.add(key1,key1.target);if(!small){key1.castShadow=true;key1.shadow.mapSize.set(2048,2048);Object.assign(key1.shadow.camera,{left:-9,right:9,top:12,bottom:-12,near:1,far:60});key1.shadow.bias=-.0006;key1.shadow.normalBias=.02}
@@ -180,7 +180,7 @@ export async function launchpad(canvas,{onState=()=>{},calm=false}={}){
  await rest();const vap=new Vapour(small?230:460,world),N=vap.n,R=Math.random,STEAM=[1,.97,.95],DUST=[.62,.50,.42],SOOT=[.62,.60,.63];
  // drifting banks of cloud that give the climb some speed
  const banks=new Vapour(16,world);banks.d.forEach((p,i)=>{banks.add(p,(R()-.5)*34,20+i*3.1,-9-R()*16,0,0,0,1e9,0,0,.5,[1,.93,.9]);p.s1=p.s0=9+R()*9;p.w=0});
- let lost=false,cost=16,seen=0,tier=0;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{sc.environment=daylight(r);lost=false;W=0});
+ let lost=false,cost=16,seen=0,tier=lite?2:0,odd=0;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{sc.environment=daylight(r);lost=false;W=0});
  // slow device? trade sharpness first, then shadows and smoke
  const pace=dt=>{if(++seen<40||dt>=.05&&seen<90)return;cost+=(dt*1000-cost)*.04;if(cost>26&&tier<3&&seen>70){tier++;seen=45;cost=18;if(tier===2&&r.shadowMap.enabled){r.shadowMap.enabled=false;key1.castShadow=false}if(tier===3)vap.n=Math.round(vap.n*.55);W=0}};
  let W=0,H=0,stacked=true,t=-1,run=false,yaw=-.42,vy=0,drag=null,time=0,exp=1,c=null,snap=true,hold=0,insp=null;
@@ -203,7 +203,7 @@ export async function launchpad(canvas,{onState=()=>{},calm=false}={}){
   if(t>=CAUGHT-.2&&t<CAUGHT+2.6)vap.rate('res',dt,10,p=>vap.add(p,(R()-.5)*.6,s.by-.3,(R()-.5)*.6,(R()-.5)*.6-.3,-.5,(R()-.5)*.6,2.2+R()*1.6,.4,1.7,.3,SOOT,.5));if(t>=GRAB-.2&&t<GRAB+2.4)vap.rate('res',dt,9,p=>vap.add(p,(R()-.5)*.5,s.sy-.2,(R()-.5)*.5,-.4,-.45,(R()-.5)*.5,2+R()*1.6,.35,1.5,.28,SOOT,.5));
   // cold boil-off while fuelled
   const cold=t<0?1:t<UP0?1.8:t>45?.6:0;if(cold)for(const[id,y,a]of[['v1',8.75,-1.15],['v2',6.2,-1.35],['v3',.9,1.9]])vap.rate(id,dt,(calm?2:5)*cold*(.45+.55*Math.max(0,Math.sin(time*.5+y))),p=>vap.add(p,Math.sin(a)*.54,y,Math.cos(a)*.54,Math.sin(a)*(.6+R()*.4)-.1,-.12-R()*.25,Math.cos(a)*.5,1.9+R()*1.5,.12,.75+R()*.7,.36,STEAM,.75,-.05))};
- const step=dt=>{if(lost)return;pace(dt);size();time+=dt;if(run)t+=dt;if(t>=END){t=-1;run=false;onState('Ready to fly again',0,true)}
+ const step=dt=>{if(lost)return;if(!run&&!drag&&(odd+=dt)<.03)return;if(!run&&!drag){dt=Math.min(.05,odd);odd=0}else pace(dt);size();time+=dt;if(run)t+=dt;if(t>=END){t=-1;run=false;onState('Ready to fly again',0,true)}
   const s=pose(t);place(booster,s.bx,s.by,s.br,4);place(ship,s.sx,s.sy,s.sr,2.6);ship.visible=s.ship;S.setCar(s.car);S.open(s.arm);S.plug(s.qd);
   // surfaces trim independently
   U.brakes.forEach(({h,s:rod},i)=>{const k=s.brk*(.82+.22*Math.sin(time*2.1+i*1.9)*(t<24?1:.2));h.rotation.x=k;rod.visible=k>.05;rod.rotation.x=k*1.02});

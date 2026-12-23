@@ -16,23 +16,27 @@ try{const again=e=>{const n=+(e.dataset.n||0);if(n>2)return;e.dataset.n=n+1;setT
 /* the climb: dusk on the coast, through the clouds, over the edge of Earth, out to where the whole planet fits on screen.
    only transforms and opacity move, so the browser can do it all on the graphics chip */
 try{const L=n=>document.querySelector('#sky .'+n),ground=L('gnd'),c1=L('c1'),c2=L('c2'),air=L('air'),edge=L('edg'),globe=L('glb'),s1=L('s1'),s2=L('s2'),glow=L('glow');
- [[s1,90,1.3,.5],[s2,34,2,.85]].forEach(([el,n,z,a])=>{const c=document.createElement('canvas');c.width=c.height=640;const g=c.getContext('2d');for(let i=0;i<n;i++){g.fillStyle=`rgba(${Math.random()<.25?'190,210,255':'255,255,255'},${.12+Math.random()*a})`;g.fillRect(Math.random()*640,Math.random()*640,z,z)}el.style.backgroundImage=`url(${c.toDataURL()})`});
+ // tiny canvases stretched by the graphics chip cost almost no memory
+ const small=innerWidth<900,R=Math.random,paintTo=(c,w,h,f)=>{c.width=w;c.height=h;f(c.getContext('2d'),w,h)};
+ const stars=()=>[[s1,1.5,.6,9e3],[s2,2.2,.9,3e4]].forEach(([c,z,a,per],k)=>{if(small&&k)return;const w=Math.round(innerWidth*(small?1.5:1)),h=Math.round((innerHeight+860)*(small?1.5:1));paintTo(c,w,h,g=>{for(let i=w*h/per/(small?1.7:1);i>0;i--){const d=small&&R()<.22?2.2:z;g.fillStyle=`rgba(${R()<.25?'190,210,255':'255,255,255'},${.14+R()*a})`;g.fillRect(R()*w,R()*h,d,d)}})});stars();
+ paintTo(glow,64,64,(g,w)=>{const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#1b2c5c70');q.addColorStop(1,'#1b2c5c00');g.fillStyle=q;g.fillRect(0,0,w,w)});
+ paintTo(air,8,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);for(const[p,c]of[[0,'#0a173800'],[.45,'#10245a8c'],[.82,'#2a4f9e66'],[1,'#5d7fc24d']])q.addColorStop(p,c);g.fillStyle=q;g.fillRect(0,0,w,h)});
  // far layers load after the page is up
  const far=()=>document.querySelectorAll('#sky img[data-src]').forEach(e=>{const u=innerWidth<900&&e.dataset.small||e.dataset.src;e.src=u;e.removeAttribute('data-src')});if(document.readyState==='complete')setTimeout(far,200);else addEventListener('load',()=>setTimeout(far,200));
  const N=80,ruler=$('ruler');ruler.innerHTML='<i></i>'.repeat(N);const ticks=[...ruler.children];let lit=[];
  const words=$('say').textContent.split(' ');$('say').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');const spans=[...$('say').children];let shown=-1;
- let H=1,total=1,A=1,B=2,C=3,cur=scrollY,busy=false;const top=id=>$(id).getBoundingClientRect().top+scrollY;
- const measure=()=>{H=innerHeight;total=Math.max(1,document.documentElement.scrollHeight-H);A=top('mousetrade');B=top('resume');C=top('contact')};
+ const inner=document.querySelector('#sky .in'),frame=inner.parentNode;let H=1,total=1,A=1,B=2,C=3,docH=1,frH=1,last=-1,cur=scrollY,busy=false;const top=id=>$(id).getBoundingClientRect().top+scrollY;
+ const measure=()=>{H=innerHeight;docH=document.body.offsetHeight;frH=frame.offsetHeight;total=Math.max(1,document.documentElement.scrollHeight-H);A=top('mousetrade');B=top('resume');C=top('contact')};
  const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
- const put=(e,o,t)=>{const v=o>.004;if(e._v!==v){e._v=v;e.style.visibility=v?'visible':'hidden'}if(v){e.style.opacity=o.toFixed(3);e.style.transform=t}};
- const paint=y=>{const q=y/H,p=clamp(y/total,0,1),k=calm?0:1;
-  put(ground,1-ss(.35,1.25,q),`translate3d(-50%,${k*q*46}vh,0)`);
+ const put=(e,o,t)=>{const v=o>.004;if(e._v!==v){e._v=v;e.style.display=v?'block':'none'}if(!v)return;const a=o.toFixed(3);if(e._o!==a)e.style.opacity=e._o=a;if(e._t!==t)e.style.transform=e._t=t};
+ const paint=y=>{const over=Math.max(0,Math.round(scrollY-140+frH-docH));if(over!==last){last=over;inner.style.transform=over?`translateY(${over}px)`:''}const q=y/H,p=clamp(y/total,0,1),k=calm?0:1;
+  put(ground,1-ss(.35,1.25,q),`translate3d(-50%,calc(-140px + ${(k*q*46).toFixed(2)}vh),0)`);
   put(air,ss(.15,1.2,q)*(1-ss(A-H*1.6,A+H*.6,y))*.95,'none');
   put(c1,.62*ss(.15,.6,q)*(1-ss(1.7,2.5,q)),`translate3d(-50%,${k*(-70+q*62)}vh,0)`);
   put(c2,.5*ss(.9,1.5,q)*(1-ss(2.9,3.8,q)),`translate3d(-50%,${k*(-120+q*58)}vh,0)`);
-  const e=ss(A-H*1.5,A+H*.2,y),f=ss(B-H*2.6,B-H*.2,y);put(edge,e*(1-ss(.55,1,f)),`translate3d(-50%,${k*((1-e)*46+f*62)}vh,0) scale(${(1.12-.12*e-.1*f).toFixed(4)})`);
+  const e=ss(A-H*1.5,A+H*.2,y),f=ss(B-H*2.6,B-H*.2,y);put(edge,e*(1-ss(.55,1,f)),`translate3d(-50%,calc(-60px + ${(k*((1-e)*46+f*62)).toFixed(2)}vh),0) scale(${(1.12-.12*e-.1*f).toFixed(4)})`);
   const g=ss(C-H*1.15,total,y);put(globe,ss(0,.55,g)*.92,`translate3d(0,${k*(1-g)*30}vh,0) scale(${(1.3-.3*g).toFixed(4)})`);
-  const st=.4+.6*ss(A-H*2.4,A,y);put(s1,st,`translate3d(0,${k*((y*.035)%640)}px,0)`);put(s2,st,`translate3d(0,${k*((y*.075)%640)}px,0)`);
+  const st=.4+.6*ss(A-H*2.4,A,y);put(s1,st,`translate3d(0,${(k*Math.min(300,p*150)).toFixed(1)}px,0)`);put(s2,small?0:st,`translate3d(0,${(k*p*300).toFixed(1)}px,0)`);
   put(glow,1-.35*ss(0,1,q<1?1-q:0),`translate3d(${20+60*(.5-.5*Math.cos(p*9))}vw,0,0)`);
   const m=p*(N-1),now=[];for(let i=Math.max(0,Math.floor(m-7));i<=Math.min(N-1,Math.ceil(m+7));i++){const d=Math.abs(i-m);if(d>=7)continue;now.push(i);ticks[i].style.transform=`scaleX(${(1+(1-d/7)*2.4).toFixed(2)})`;ticks[i].style.background=d<1?'var(--route)':'#fff'}for(const i of lit)if(!now.includes(i)){ticks[i].style.transform='';ticks[i].style.background=''}lit=now;
   const r=$('say').getBoundingClientRect(),n=calm?spans.length:Math.ceil(clamp((H*.88-r.top)/(H*.62),0,1)*spans.length);if(n!==shown){shown=n;spans.forEach((s,i)=>s.style.opacity=i<n?1:.18)}};
@@ -80,7 +84,7 @@ const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.93,hz=-h*.02,back=150,a=Math.atan
  const p=P(0,s);g.save();g.translate(...p);g.scale(k*.86,k*.86);g.fillStyle='#8fc0ff38';g.beginPath();g.ellipse(0,2,34,24,0,0,7);g.fill();g.beginPath();g.moveTo(0,-15);g.quadraticCurveTo(6,-4,15,9);g.quadraticCurveTo(16,14,10,13.5);g.quadraticCurveTo(0,8.500,-10,13.5);g.quadraticCurveTo(-16,14,-15,9);g.quadraticCurveTo(-6,-4,0,-15);g.closePath();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#4fcfc6';g.fill();g.restore()};
 // The gauge, matched to video of the real one: the needle rests on the white line, climbs into POWER,
 // drops into CHARGE, drags a white trail along the outer edge and lights the marks around it.
-const at=(id,k,v)=>$(id).setAttribute(k,v),op=(id,v)=>$(id).style.opacity=v;let ev=1,eng=false,park=true,tm=0;const b=$('drive');
+const was={},same=(k,v)=>was[k]===v||(was[k]=v,false),at=(id,k,v)=>{if(!same(id+k,v))$(id).setAttribute(k,v)},op=(id,v)=>{v=(+v).toFixed(2);if(!same(id+'o',v))$(id).style.opacity=v},put=(id,v)=>{if(!same(id+'t',v))$(id).textContent=v};let seen='';addEventListener('redraw',()=>seen='');let ev=1,eng=false,park=true,tm=0;const b=$('drive');
 const dial=p=>{const d=p>0?p*180:p*19,m=Math.round(d);at('needle','transform',`rotate(${d.toFixed(2)} 912 410)`);
  at('trp','stroke-dasharray',`${Math.max(0,d).toFixed(2)} 999`);at('trc','stroke-dasharray',`${Math.max(0,-d).toFixed(2)} 999`);
  at('hb','transform',`rotate(${m} 912 410)`);at('hg','transform',`rotate(${m} 912 410)`);at('hb','opacity',clamp(d/7,0,1).toFixed(2));at('hg','opacity',clamp(-d/3,0,1).toFixed(2))};
@@ -102,8 +106,8 @@ loop(c,dt=>{boot-=dt;tm+=dt;if(held&&park&&!done)shift(false);
  v=clamp(v+(held&&!done?pw*17-v*v*.0007:v>0?-(3.5+Math.max(0,-pw)*11):0)*dt,0,112);if(!held&&v<.35)v=0;s+=v*1.5*dt;
  if(pw*180>39)eng=true;else if(pw<-.12||v===0&&!held)eng=false;ev=calm?+!eng:clamp(ev+(eng?-3.2:2.2)*dt,0,1);
  if(!done){left-=v*dt/3600*14;if(left<=.04)done=7}else{done-=dt;if(v===0&&!park)shift(true);if(done<=0){done=0;left=2.4}}
- mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);c.style.opacity=mix;op('fac',1-mix);if(mix>0)draw();if(mix<1)compass();
- miles+=v*dt/3600*14;$('mph').textContent=Math.round(v);$('odo').textContent=Math.floor(miles);$('trip').textContent=done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton';dial(pw);evbar();op('amw',clamp((pw-.22)*2.6,0,.9)); // side lights: green when gentle, white when pushed hard
+ mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);op('map',mix);op('fac',1-mix);{const now=s.toFixed(2)+c.clientWidth+(mix>0)+(mix<1);if(now!==seen){seen=now;if(mix>0)draw();if(mix<1)compass()}}
+ miles+=v*dt/3600*14;put('mph',Math.round(v));put('odo',Math.floor(miles));put('trip',done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton');dial(pw);evbar();op('amw',clamp((pw-.22)*2.6,0,.9)); // side lights: green when gentle, white when pushed hard
 
  const say=held?'Let go to slow down':v>0?'Slowing down':'Hold to drive';if(b.textContent!==say)b.textContent=say});
 const go=x=>{held=x};
@@ -147,11 +151,13 @@ const first=new IntersectionObserver(e=>{if(e[0].isIntersecting){first.disconnec
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjamin.reyes9@icloud.com');$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('mail'))}setTimeout(()=>$('copy').textContent='Copy email',1800)};
 
-/* the rocket loads only when you get close to it */
-try{const c=$('rocket'),b=$('go');let api=null,n=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
- const load=n=>import(n?'./rocket.min.js?again':'./rocket.min.js').catch(e=>{if(n)throw e;return new Promise(r=>setTimeout(r,1500)).then(()=>load(1))});
- load(0).then(m=>m.launchpad(c,{calm,onState:(s,km,end)=>{$('km').textContent=km+' km';$('phase').textContent=s;if(end)b.textContent='Launch again'}})).then(a=>{api=a;loop(c,dt=>{api.step(dt);if(n++===2)c.classList.add('on')})}).catch(e=>{console.warn(e);c.style.visibility='hidden';b.hidden=true;$('km').textContent='';$('phase').textContent='The 3D launch needs a newer browser.'})},{rootMargin:'900px'});io.observe($('pad'));
-b.onclick=()=>{if(api?.busy){api.skip();return}if(api?.launch()){b.textContent='Skip ahead';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}catch(e){console.warn(e)}
+/* the rocket loads only when you get close to it. if the phone is short on graphics memory it says so and offers another try */
+try{let c=$('rocket'),api=null,busy=false,tries=0;const b=$('go'),word=(k,p)=>{$('km').textContent=k;$('phase').textContent=p};
+ const start=async()=>{if(busy||api)return;busy=true;try{const m=await import('./rocket.min.js'+(tries?'?again='+tries:''));if(tries){const n=c.cloneNode();n.classList.remove('on');c.replaceWith(n);c=n}
+   const a=await m.launchpad(c,{calm,lite:tries>0,onState:(s,km,end)=>{word(km+' km',s);if(end)b.textContent='Launch again'}});let n=0;api=a;b.disabled=false;b.textContent='Launch';word('0 km','Drag to look around');loop(c,dt=>{a.step(dt);if(n++===2)c.classList.add('on')})}
+  catch(e){console.warn(e);tries++;try{c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()}catch{}if(tries<3){busy=false;await new Promise(r=>setTimeout(r,900*tries));return start()}b.textContent='Try again';word('','The 3D view didn’t start. ('+String(e&&e.message||e).slice(0,60)+')')}busy=false};
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px'});io.observe($('pad'));
+ b.onclick=async()=>{if(!api){b.textContent='Loading';await start();if(!api)return}if(api.busy){api.skip();return}if(api.launch()){b.textContent='Skip ahead';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}catch(e){console.warn(e)}
 
 /* free throws */
 try{const c=$('hoop');let t=0,shot=null,made=0,streak=0,net=0;const E=()=>Math.sin(t*2.6);

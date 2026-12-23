@@ -11,32 +11,33 @@
 <link rel="canonical" href="https://bmreyes25.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://bmreyes25.github.io/"><meta property="og:title" content="Benjamin Reyes | Electrical Engineering Student">
 <meta property="og:description" content="Electrical engineering student at Cal State Fullerton. I put live iPhone maps behind my car’s steering wheel.">
-<meta property="og:image" content="https://bmreyes25.github.io/share-card-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<meta property="og:image" content="https://bmreyes25.github.io/share-card-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#02030a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M16 6l8 20-8-5-8 5z' fill='%233b8bff'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Inter Tight";font-weight:400 500;font-display:swap;src:url(inter-tight-500.woff2?v=6c0019f8)}@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(inter-tight-600.woff2?v=db1a039d)}
-:root{color-scheme:dark;--bg:#000;--ink:#f5f5f8;--soft:#b2b3bf;--line:#ffffff24;--route:#3b8bff;--up:#2ee6b0;--down:#ff6b6b;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--spring:linear(0,.36 12%,.83 26%,1.05 38%,1.07 46%,1 66%,.995 80%,1)}
+:root{color-scheme:dark;--bg:#02030a;--m:clamp(40px,5vw,56px);--l:clamp(60px,7vw,84px);--ink:#f5f5f8;--soft:#b2b3bf;--line:#ffffff24;--route:#3b8bff;--up:#2ee6b0;--down:#ff6b6b;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--spring:linear(0,.36 12%,.83 26%,1.05 38%,1.07 46%,1 66%,.995 80%,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-section{padding-block:clamp(80px,12vw,150px) 0}
+section{padding-block:clamp(96px,11vw,144px) 0}
 h2{font-size:clamp(44px,8vw,96px);font-weight:500;line-height:1;letter-spacing:-.045em;text-align:center;padding-bottom:.12em;background:linear-gradient(#fff 35%,#a9abc0);-webkit-background-clip:text;background-clip:text;color:transparent}
 h3{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
-.lede,#feat p,#live p,.bots p,.end p,#hi+p,#contact p{text-shadow:0 1px 10px #02030acc}.lede{color:var(--soft);font-size:clamp(18px,2vw,21px);max-width:36em;margin:22px auto 0;text-align:center;text-wrap:pretty}
+.lede,#feat p,#live p,.bots p,.end p,#hi+p,#contact p{text-shadow:0 1px 10px #02030acc}.lede{color:var(--soft);font-size:clamp(18px,2vw,21px);max-width:36em;margin:20px auto 0;text-align:center;text-wrap:pretty}
 .glass{border:1px solid var(--line);border-top-color:#ffffff40;background:linear-gradient(165deg,#1b1b20e0,#08080acc 60%);border-radius:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid #ffffff38;background:linear-gradient(#34343b,#17171b);color:var(--ink);font:600 16px "Inter Tight",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .16s var(--out),translate .35s var(--out)}
 @media(hover:hover){.btn:hover{border-color:#ffffff90}}.btn:active{transform:scale(.97)}
 .btn.main{background:#f5f5f8;color:#000;border-color:#fff}
 :focus-visible{outline:2px solid var(--route);outline-offset:3px}
 .note{color:#9a9ba8;font-size:14px}
-#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background:#02030a}#sky>*,#sky img{position:absolute;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
-#sky .st{left:0;right:0;top:-640px;bottom:0}#sky .glow{left:-50vw;top:30vh;width:100vw;height:100vh;background:radial-gradient(closest-side,#1b2c5c70,transparent)}
-#sky .air{inset:0;background:linear-gradient(#0a173800,#10245a8c 45%,#2a4f9e66 82%,#5d7fc24d)}#sky img{left:50%;max-width:none}
-#sky .gnd{bottom:0;width:max(100vw,136vh);aspect-ratio:2;transform:translate3d(-50%,0,0);visibility:visible;filter:none}#sky .c1{top:0;width:max(130vw,130vh)}#sky .c2{top:0;width:max(150vw,150vh)}
-#sky .edg{-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%);bottom:-9vh;width:max(118vw,150vh);transform-origin:50% 60%}#sky .glb{left:auto;right:max(-13vw,-230px);bottom:-20vh;width:min(68vh,42vw)}
-@media(max-width:899px){#sky .gnd{aspect-ratio:1.25;width:max(100vw,85vh)}#sky .edg{width:max(118vw,94vh)}#sky .glb{right:-46vw;bottom:-25vh;width:98vw}#contact{padding-bottom:12vh}}@supports not selector(:popover-open){#menu{display:none}#menu.open{display:block;opacity:1;transform:none;position:fixed;z-index:20;right:16px;top:90px}}
+body{position:relative}#sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* the backdrop rides in the page and runs 140px past both ends of the screen, so it also fills the space behind Safari's bars */
+#sky .fr{position:sticky;top:-140px;margin-top:-140px;height:calc(100vh + 280px);height:calc(100lvh + 280px);overflow:hidden;background:#02030a}#sky .in{position:absolute;inset:140px 0}
+#sky .in>*,#sky img{position:absolute;display:none;max-width:none}#sky .st{left:0;top:-440px;width:100%;height:calc(100% + 580px)}#sky .glow{left:-50vw;top:30vh;width:100vw;height:100vh}#sky .air{left:0;top:-140px;width:100%;height:calc(100% + 280px)}
+#sky img{left:50%}#sky .gnd{display:block;bottom:-140px;width:max(100vw,136vh);aspect-ratio:2;transform:translate3d(-50%,-140px,0)}#sky .c1{top:0;width:max(130vw,130vh)}#sky .c2{top:0;width:max(150vw,150vh)}
+#sky .edg{bottom:-140px;width:max(118vw,150vh);transform-origin:50% 60%}#sky .glb{left:auto;right:max(-13vw,-230px);bottom:-20vh;width:min(68vh,42vw)}
+@media(max-width:899px){#sky .gnd{aspect-ratio:1.25;width:max(100vw,85vh)}#sky .edg{width:max(118vw,94vh)}#sky .glb{right:-34vw;bottom:-46vw;width:76vw}}@supports not selector(:popover-open){#menu{display:none}#menu.open{display:block;opacity:1;transform:none;position:fixed;z-index:20;right:16px;top:90px}}
 #ruler{position:fixed;right:0;top:0;height:100vh;z-index:5;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #ruler i{transform-origin:100% 50%;height:1px;width:7px;background:#ffffff50}
 @media(max-width:760px){#ruler{display:none}}
@@ -49,10 +50,10 @@ h2.wait .w{opacity:0;transform:translateY(.45em);filter:blur(8px)}
 </style>
 </head>
 <body>
-<div id="sky" aria-hidden="true"><i class="st s1"></i><i class="st s2"></i><i class="glow"></i><img class="edg" alt="" data-src="img/earth-edge.webp?v=e15fc0d1" data-small="img/earth-edge-s.webp?v=a5573eb6"><img class="glb" alt="" data-src="img/earth.webp?v=376a9195"><i class="air"></i><picture style="display:contents"><source media="(max-width:899px)" srcset="img/horizon-s.webp?v=1da37645"><img class="gnd" alt="" src="img/horizon.webp?v=24875587" fetchpriority="high"></picture><img class="c1" alt="" data-src="img/cloud-1.webp?v=4d4475f9"><img class="c2" alt="" data-src="img/cloud-2.webp?v=4c49e64b"></div><div id="ruler" aria-hidden="true"></div>
+<div id="sky" aria-hidden="true"><div class="fr"><div class="in"><canvas class="st s1"></canvas><canvas class="st s2"></canvas><canvas class="glow"></canvas><img class="edg" alt="" data-src="img/earth-edge.webp?v=f532e988" data-small="img/earth-edge-s.webp?v=15d80dcf"><img class="glb" alt="" data-src="img/earth.webp?v=376a9195"><canvas class="air"></canvas><picture style="display:contents"><source media="(max-width:899px)" srcset="img/horizon-s.webp?v=1da37645"><img class="gnd" alt="" src="img/horizon.webp?v=24875587" fetchpriority="high"></picture><img class="c1" alt="" data-src="img/cloud-1.webp?v=4d4475f9"><img class="c2" alt="" data-src="img/cloud-2.webp?v=4c49e64b"></div></div></div><div id="ruler" aria-hidden="true"></div>
 
 <style>
-nav.glass{position:sticky;top:16px;z-index:10;margin-top:16px;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 24px;border-radius:99px;backdrop-filter:blur(18px)}
+nav.glass{position:sticky;top:16px;z-index:10;margin-top:16px;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 24px;border-radius:99px;background:linear-gradient(165deg,#1b1b22,#0a0a10 60%)}
 nav>a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 nav a{white-space:nowrap}nav b{font-weight:600;font-size:20px;letter-spacing:-.03em}
 nav div{display:flex;gap:26px;margin-inline:auto}nav div a{text-decoration:none;color:#dcdce4;min-height:44px;display:flex;align-items:center}nav div a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
@@ -138,7 +139,7 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 </header>
 
 <style>
-#path{margin-top:56px;padding:clamp(22px,4vw,44px)}
+#path{margin-top:var(--m);padding:clamp(22px,4vw,44px)}
 #steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 #steps::before,#fill{content:"";position:absolute;left:10%;top:21px;height:4px;border-radius:9px}#steps::before{right:10%;background:#ffffff22}
 #fill{width:0;background:var(--route);transition:width .6s cubic-bezier(.6,0,.2,1)}
@@ -146,19 +147,19 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 #steps button::before{content:"";width:22px;height:22px;margin:12px;border-radius:50%;background:#15151a;border:4px solid #55565f;transition:.3s .2s}
 #steps .on::before{border-color:var(--route)}#steps [aria-pressed=true]{color:#fff}#steps [aria-pressed=true]::before{background:#fff;box-shadow:0 0 0 8px #3b8bff40}
 #what{transition:opacity .15s ease,filter .15s ease}#what.swap{opacity:0;filter:blur(3px)}#what{min-height:4.6em;max-width:34em;margin:34px auto 0;text-align:center;font-size:clamp(18px,2vw,22px);line-height:1.45;text-wrap:pretty}
-.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;text-align:center;gap:20px}.figs dt{font-size:clamp(32px,5.6vw,68px);line-height:1;letter-spacing:-.045em}.figs dd{color:var(--soft);margin-top:10px}.figs div{display:flex;flex-direction:column}
-.bugs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:80px}.bugs li{border-top:1px solid var(--line);padding-top:22px}.bugs p{color:var(--soft);margin-top:12px}
-.end{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;margin-top:56px}.end p{max-width:44em;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--l);text-align:center;gap:20px}.figs dt{font-size:clamp(32px,5.6vw,68px);line-height:1;letter-spacing:-.045em}.figs dd{color:var(--soft);margin-top:10px}.figs div{display:flex;flex-direction:column}
+.bugs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:var(--l)}.bugs li{border-top:1px solid var(--line);padding-top:22px}.bugs p{color:var(--soft);margin-top:12px}
+.end{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;margin-top:var(--m)}.end p{max-width:44em;color:var(--soft)}
 @media(max-width:760px){.bugs{grid-template-columns:1fr;gap:30px}#steps button{font-size:13px}.figs dt{font-size:25px;white-space:nowrap}.figs{gap:12px}.figs dd{font-size:14px;line-height:1.35}#what{min-height:8.8em}#path{padding-inline:10px}}
 </style>
 <section id="claritylink" class="wrap">
   <h2>ClarityLink</h2>
   <p class="lede">CarPlay navigation on the instrument cluster of a 2018 Honda Clarity, running as a real second screen while the factory display and gauges keep working.</p>
-  <style>#film{margin:56px auto 0;max-width:1080px;scroll-margin-top:100px}@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#film video{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 48%}@keyframes grow{from{transform:scale(.7);opacity:.35}}}}
+  <style>#film{margin:var(--m) auto 0;max-width:1080px;scroll-margin-top:100px}@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#film video{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 48%}@keyframes grow{from{transform:scale(.7);opacity:.35}}}}
 #film video{display:block;width:100%;aspect-ratio:1280/760;border-radius:30px;border:1px solid var(--line);background:#050508}.cap{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-#both{margin:56px 0 0}#both img{display:block;width:100%;height:auto;border-radius:30px;border:1px solid var(--line)}@media(max-width:760px){#both img{width:calc(100% + 40px);max-width:none;margin-inline:-20px;border-radius:0;border-inline:0}#both .shot{clip-path:inset(0)}#both .shot.wait{clip-path:inset(12% 8%)}}</style>
+#both{margin:var(--m) 0 0}#both img{display:block;width:100%;height:auto;border-radius:30px;border:1px solid var(--line)}@media(max-width:760px){#both img{width:calc(100% + 40px);max-width:none;margin-inline:-20px;border-radius:0;border-inline:0}#both .shot{clip-path:inset(0)}#both .shot.wait{clip-path:inset(12% 8%)}}</style>
   <figure id="film"><video id="vid" src="dash-drive.mp4?v=8fe2173f" poster="dash-drive.jpg?v=52fd912b" muted loop playsinline preload="none" aria-label="The instrument cluster while driving. The live map moves under the speedometer as the speed changes."></video><figcaption class="cap"><span>The real cluster on the road, with the map moving under the factory speedometer.</span><button class="btn" id="play">Play</button></figcaption></figure>
-  <style>#real{margin-top:56px;scroll-margin-top:110px}#ba{position:relative;aspect-ratio:1680/700;margin:auto;border-radius:30px;overflow:hidden;border:1px solid var(--line);--c:50%}
+  <style>#real{margin-top:var(--m);scroll-margin-top:110px}#ba{position:relative;aspect-ratio:1680/700;margin:auto;border-radius:30px;overflow:hidden;border:1px solid var(--line);--c:50%}
 #ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#ba .top{clip-path:inset(0 calc(100% - var(--c)) 0 0)}
 #ba::after{content:"";position:absolute;inset:0 auto 0 var(--c);width:3px;margin-left:-1.5px;background:#fff}
 #ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}#ba b{position:absolute;z-index:2;top:50%;left:var(--c);translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
@@ -177,7 +178,7 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 </section>
 
 <style>
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-top:64px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-top:var(--m)}
 .duo li{padding:20px 0;border-top:1px solid var(--line)}.duo li p{color:var(--soft);margin-top:6px}
 #mousetrade .duo{align-items:start}#stage{position:sticky;top:108px}#stage>.note{text-align:center;margin-top:20px}
 #phone{position:relative;width:min(336px,100%);height:min(690px,calc(100vh - 176px));min-height:560px;margin:auto;overflow:hidden;border-radius:54px;border:1px solid #ffffff40;background:#000;box-shadow:0 0 0 9px #0c0c0f,0 0 0 10px #ffffff30,0 40px 130px -20px var(--glow,#2f9e4460);transition:box-shadow .6s ease;--g:#5ecb3c;--o:#f0622d}
@@ -234,15 +235,15 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
       <li data-s="ai"><h3>An assistant that stays on the phone</h3><p>Ask about a stock and Apple Intelligence answers on the iPhone itself. Schwab market data loads first, so answers start from current prices.</p></li>
     </ul>
   </div>
-  <style>#live{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;margin:110px 0 30px;perspective:1300px}#live h3{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05}#live p{color:var(--soft);font-size:18px;margin-top:16px;max-width:28em}#live .btn{margin-top:24px}
+  <style>#live{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;margin:var(--l) 0 0;perspective:1300px}#live h3{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05}#live p{color:var(--soft);font-size:18px;margin-top:16px;max-width:28em}#live .btn{margin-top:24px}
 #live video{display:block;width:min(320px,86%);height:auto;padding:30px 0 6px;margin:auto;border-radius:48px;background:#000;border:1px solid #ffffff40;box-shadow:0 0 0 9px #0c0c0f,0 0 0 10px #ffffff30,0 50px 140px -20px #f0622d70}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#live video{animation:turn linear both;animation-timeline:view();animation-range:entry 0% cover 50%}@keyframes turn{from{transform:rotateY(-32deg) rotateX(10deg) scale(.82);opacity:.4}}}}
-@media(max-width:760px){#live{grid-template-columns:1fr;margin-top:70px}}</style>
+@media(max-width:760px){#live{grid-template-columns:1fr}}</style>
   <div id="live"><div><h3>The real app, on my iPhone</h3><p>Switch the time range and the whole screen changes color with the trend. Under the chart are the bid and ask, key stats, and earnings pulled from SEC filings.</p><button class="btn" id="play2">Play</button></div><video id="vid2" src="mousetrade-app.mp4?v=3a6fc816" poster="mousetrade-app.jpg?v=c94d6c14" muted loop playsinline preload="none" aria-label="Screen recording of Mouse Trade: switching chart ranges on a stock page, then scrolling through stats and earnings"></video></div>
   <dl class="figs"><div><dt>38,000</dt><dd>lines of Swift, roughly</dd></div><div><dt>71 of 71</dt><dd>unit tests passed in the October 2026 audit</dd></div><div><dt>$0</dt><dd>real money in automated tests, only fake orders</dd></div></dl>
 </section>
 
-<style>.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}.bots li{border-top:1px solid var(--line);padding-top:22px}.bots p{color:var(--soft);margin-top:8px}@media(max-width:760px){.bots{grid-template-columns:1fr;gap:26px}}</style>
+<style>.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:var(--m)}.bots li{border-top:1px solid var(--line);padding-top:22px}.bots p{color:var(--soft);margin-top:8px}@media(max-width:760px){.bots{grid-template-columns:1fr;gap:26px}}</style>
 <section id="bot" class="wrap">
   <h2>Trading research bot</h2>
   <p class="lede">Still in progress. Three AI agents work together to research trading strategies, and one of them exists to say no.</p>
@@ -271,12 +272,12 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
 </section>
 
 <style>
-#about p{font-size:clamp(28px,4.4vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:56px auto 0;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}
-#pad{position:relative;margin-top:clamp(50px,8vw,110px);height:min(860px,92vh);min-height:640px;overflow:hidden}#pad::after{content:"";position:absolute;inset:0;background:url(rocket-poster.jpg?v=5b4e5f15) 76% 50%/cover;-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);transition:opacity .8s}#pad:has(canvas.on)::after{opacity:0}#pad canvas{-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);position:absolute;z-index:1;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}#pad canvas.on{opacity:1}#pad canvas:active{cursor:grabbing}
+#about p{font-size:clamp(28px,4.4vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:19em;margin:var(--m) auto 0;text-align:center;text-wrap:balance}#about span{transition:opacity .25s}
+#pad{position:relative;margin-top:var(--m);height:min(860px,92vh);min-height:640px;overflow:hidden}#pad::after{content:"";position:absolute;inset:0;background:url(rocket-poster.jpg?v=5b4e5f15) 76% 50%/cover;-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);transition:opacity .8s}#pad:has(canvas.on)::after{opacity:0}#pad canvas{-webkit-mask:linear-gradient(#0000,#000 14% 88%,#0000);mask:linear-gradient(#0000,#000 14% 88%,#0000);position:absolute;z-index:1;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}#pad canvas.on{opacity:1}#pad canvas:active{cursor:grabbing}
 #pad::before{content:"";position:absolute;z-index:1;inset:0 40% 0 0;background:linear-gradient(90deg,#000000b0 35%,#0000);pointer-events:none}
 #pad canvas{z-index:0}#pad::after{z-index:-1}#pad{isolation:isolate}#likes{position:absolute;z-index:2;left:max(20px,calc(50% - 590px));top:50%;translate:0 -50%;width:min(480px,44%);pointer-events:none}#likes li{padding:20px 0;border-bottom:1px solid #ffffff3a}#likes li:first-child{padding-top:0}#likes h3{font-size:26px;letter-spacing:-.03em;line-height:1.15}#likes p{color:#dcdde6;font-size:17px;margin-top:6px}
 #hud{position:absolute;z-index:2;right:max(20px,calc(50% - 590px));bottom:34px;display:flex;align-items:center;gap:26px}#hud p{text-align:right;font-variant-numeric:tabular-nums;color:#c9cad4;font-size:16px;line-height:1.3}#hud b{display:block;color:#fff;font-size:30px;font-weight:600;letter-spacing:-.03em}#hud .btn{min-width:150px}
-@media(max-width:760px),(max-height:560px){#pad{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible}#pad::after{inset:0 0 auto;height:max(min(620px,82svh),min(460px,86svh))}#pad canvas{position:relative;display:block;height:min(620px,82svh);min-height:min(460px,86svh)}#pad::before{display:none}#hud{position:static;justify-content:space-between;padding:16px 20px 0}#hud p{text-align:left}#likes{order:2;position:static;translate:none;width:auto;padding:34px 20px 0}#likes li:first-child{padding-top:20px}}
+@media(max-width:760px),(max-height:560px){#pad{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible}#pad::after{inset:0 0 auto;height:max(min(620px,82svh),min(460px,86svh))}#pad canvas{position:relative;display:block;height:min(620px,82svh);min-height:min(460px,86svh)}#pad::before{display:none}#hud{position:static;justify-content:space-between;padding:16px 20px 0}#hud p{text-align:left}#likes{order:2;position:static;translate:none;width:auto;padding:34px 20px 0}#likes li:first-child{padding-top:20px}}@media(max-height:560px) and (min-width:561px){#pad canvas{height:calc(100svh - 84px);min-height:280px}#pad::after{height:max(calc(100svh - 84px),280px)}}
 </style>
 <section id="me">
   <h2>Get to know me</h2>
@@ -286,7 +287,7 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
     <div id="hud"><p><b id="km">0 km</b><span id="phase">Drag to look around</span></p><button class="btn main" id="go">Launch</button></div></div>
 </section>
 
-<style>#contact{text-align:center;padding-bottom:60px}#mail{font-size:clamp(20px,3.6vw,40px);letter-spacing:-.03em;margin-top:34px}#mail a{text-decoration-thickness:1px;text-underline-offset:.2em}#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 90px}</style>
+<style>#contact{text-align:center;padding-bottom:60px}@media(max-width:899px){#contact{padding-bottom:calc(30vw + 30px)}}#mail{font-size:clamp(20px,3.6vw,40px);letter-spacing:-.03em;margin-top:34px}#mail a{text-decoration-thickness:1px;text-underline-offset:.2em}#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 clamp(56px,7vw,90px)}</style>
 <section id="contact" class="wrap">
   <h2>You’ve arrived</h2>
   <p class="lede">I’m looking for an engineering internship. If you have one, or just want to talk about the car, say hi.</p>
@@ -295,6 +296,6 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
   <p class="note">Benjamin Reyes, 2026. Not affiliated with Honda, Apple, Charles Schwab, Robinhood, Tesla or SpaceX.</p>
 </section>
 
-<script src="js/site.3f3f5fe7be.js" defer></script>
+<script src="js/site.37dddb8ed1.js" defer></script>
 </body>
 </html>
