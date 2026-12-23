@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="inter-tight-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>Benjamin Reyes</title>
 <meta name="description" content="Benjamin Reyes, electrical engineering student at Cal State Fullerton. ClarityLink, Mouse Trade and other projects.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,9 +13,8 @@
 <meta property="og:description" content="Electrical engineering student at Cal State Fullerton. I put live iPhone maps behind my car’s steering wheel.">
 <meta property="og:image" content="https://bmreyes25.github.io/share-card-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Benjamin Reyes, with a rocket climbing past Earth into space"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M16 6l8 20-8-5-8 5z' fill='%233b8bff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Inter Tight";font-weight:400 500;font-display:swap;src:url(inter-tight-500.woff2)}@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(inter-tight-600.woff2)}
 :root{color-scheme:dark;--bg:#000;--ink:#f5f5f8;--soft:#b2b3bf;--line:#ffffff24;--route:#3b8bff;--up:#2ee6b0;--down:#ff6b6b;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--spring:linear(0,.36 12%,.83 26%,1.05 38%,1.07 46%,1 66%,.995 80%,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
@@ -255,131 +257,6 @@ h1{position:relative;z-index:1}#dash{width:100vw;margin-left:calc(50% - 50vw);ov
   <p class="note">Benjamin Reyes, 2026. Not affiliated with Honda, Apple, Charles Schwab, Robinhood, Tesla or SpaceX.</p>
 </section>
 
-<script>
-{
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const FONT='"Inter Tight",system-ui,sans-serif';
-// Size a canvas to its box and return a context in CSS pixels
-const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
-// Run a frame loop only while the element is on screen
-const loop=(el,fn)=>{let on=false,last=0;const f=t=>{if(!on)return;fn(Math.min(.05,(t-last)/1000||0));last=t;requestAnimationFrame(f)};new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else on=v}).observe(el)};
-
-/* starfield and scroll ruler */
-{const c=document.createElement('canvas');c.width=c.height=640;const g=c.getContext('2d');for(let i=0;i<90;i++){g.fillStyle=`rgba(255,255,255,${.1+Math.random()*.4})`;g.fillRect(Math.random()*640,Math.random()*640,1.3,1.3)}$('sky').style.backgroundImage=`url(${c.toDataURL()})`}
-const N=80,ruler=$('ruler');ruler.innerHTML='<i></i>'.repeat(N);
-const words=$('say').textContent.split(' ');$('say').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');const spans=[...$('say').children];
-const onScroll=()=>{const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
- [...ruler.children].forEach((t,i)=>{const d=Math.abs(i/(N-1)-p)*N;t.style.width=7+Math.max(0,1-d/7)*17+'px';t.style.background=d<1?'var(--route)':d<7?'#fff':'#ffffff50'});
- $('sky').style.setProperty('--gx',20+60*(.5-.5*Math.cos(p*9))+'%');
- const r=$('say').getBoundingClientRect(),k=calm?1:clamp((innerHeight*.88-r.top)/(innerHeight*.62),0,1);spans.forEach((s,i)=>s.style.opacity=i/spans.length<k?1:.18)};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-/* polish: heading and photo reveals, light that follows the pointer, magnetic buttons, sliding pills */
-{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-document.querySelectorAll('h2').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*70}ms">${w}</span>`).join(' '));
-document.querySelectorAll('#ba,#both img').forEach(e=>e.classList.add('shot'));
-if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('h2,.shot').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait');io.observe(e)}})}
-document.querySelectorAll('#path,#court').forEach(c=>{c.classList.add('glow');const mv=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');c.classList.add('lit')};c.addEventListener('pointermove',mv);c.addEventListener('pointerdown',mv);for(const x of['pointerleave','pointercancel'])c.addEventListener(x,()=>c.classList.remove('lit'))});
-if(fine&&!calm)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.12}px ${(e.clientY-r.top-r.height/2)*.18}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
-document.querySelectorAll('.seg').forEach(s=>{const i=document.createElement('i');s.prepend(i);const set=()=>{const b=s.querySelector('[aria-pressed=true]');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`};new MutationObserver(set).observe(s,{subtree:true,attributeFilter:['aria-pressed']});new ResizeObserver(set).observe(s);set();document.fonts?.ready.then(set)});
-$('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').hidePopover?.()})}
-
-/* rolling word */
-{const box=$('roll'),k=[...box.children];let i=0;const set=()=>{box.style.width=k[i].offsetWidth+2+'px';k.forEach(s=>s.style.transform=`translateY(${-i*100}%)`)};set();document.fonts?.ready.then(set);addEventListener('resize',set);
- if(!calm)setInterval(()=>{i++;set();if(i===k.length-1)setTimeout(()=>{k.forEach(s=>s.style.transition='none');box.style.transition='none';i=0;set();box.offsetWidth;k.forEach(s=>s.style.transition='');box.style.transition=''},700)},2600)}
-
-/* the drivable dash */
-{const c=$('map');let pw=0,miles=168378,s=0,v=0,held=false,link=true,mix=0,left=2.4,done=0,boot=calm?0:1.6,intro=calm?9:0;
-const rx=z=>70*Math.sin(z/420)+38*Math.sin(z/190+1),slope=z=>70/420*Math.cos(z/420)+38/190*Math.cos(z/190+1),rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
-const ST=['Nutwood Ave','Yorba Linda Blvd','Bastanchury Rd','Chapman Ave'];
-const draw=()=>{const[g,w,h]=fit(c),H=62,F=h*1.93,hz=-h*.02,back=150,a=Math.atan(slope(s)),ca=Math.cos(a),sa=Math.sin(a),x0=rx(s),k=h/122;
- const P=(o,z)=>{const dx=rx(z)+o-x0,dz=z-s,X=dx*ca-dz*sa,Z=dx*sa+dz*ca+back;return Z<62?null:[w/2+X*F/Z,hz+H*F/Z]};
- const quad=(p,col)=>{if(p.some(q=>!q))return;g.fillStyle=col;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()};
- const line=(p,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();let on=false;for(const q of p){if(!q){on=false;continue}on?g.lineTo(...q):g.moveTo(...q);on=true}g.stroke()};
- const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#212f78');sky.addColorStop(.35,'#2a3f95');sky.addColorStop(1,'#4468c9');g.fillStyle=sky;g.fillRect(0,0,w,h);
- const C=300,i0=Math.floor((s-120)/C),i1=i0+7;g.lineJoin='round';
- // lots and side streets, thin like the real map
- for(let i=i1;i>=i0;i--)for(const d of[-1,1]){const r=rnd(i*7+d*3),z0=i*C+34,z1=(i+1)*C-34,o0=d*62,o1=d*(200+r*90);const near=clamp(1.7-(z0-s)/900,.5,1.6)*k;
-  line([P(o0,z0),P(o1,z0),P(o1,z1),P(o0,z1),P(o0,z0)],'#5f8ce0',near);const n=r<.3?0:r<.65?7:4;for(let j=1;j<n;j++){const q=z0+(z1-z0)*j/n;line([P(d*92,q),P(d*(170+r*60),q+d*10)],'#5781d8',near*.8)}
-  line([P(o1,(z0+z1)/2),P(d*520,(z0+z1)/2+40)],'#5b87dc',near*1.3)}
- const road=(pts,hw,col)=>{for(let j=0;j<pts.length-1;j++){const[A,B]=[pts[j],pts[j+1]];quad([P(A[0]-hw*A[2],A[1]-hw*A[3]),P(A[0]+hw*A[2],A[1]+hw*A[3]),P(B[0]+hw*B[2],B[1]+hw*B[3]),P(B[0]-hw*B[2],B[1]-hw*B[3])],col)}};
- const main=o=>{const p=[];for(let z=Math.floor((s-100)/22)*22+1900;z>s-110;z-=22)p.push([o,z,1,0]);return p},cross=(z,o)=>{const p=[];for(let x=-720;x<=720;x+=40)p.push([x,z+o,0,1]);return p};
- for(let i=i1;i>=i0;i--){for(const o of[-9,11]){road(cross(i*C,o),8.5,'#3a5cb4');road(cross(i*C,o),6.8,'#7db4ec')}}
- for(const o of[-25,0]){road(main(o),10.5,'#3a5cb4');road(main(o),8.4,'#7db4ec')}
- road(main(0).filter(p=>p[1]>s-4),4.6,'#1f93ee');
- for(let z=Math.floor(s/26)*26+900;z>s-90;z-=26)for(const o of[-25])quad([P(o-.5,z),P(o+.5,z),P(o+.5,z+12),P(o-.5,z+12)],'#cfe6ff');
- const f=g.createLinearGradient(0,0,0,h*.34);f.addColorStop(0,'#1c2968f0');f.addColorStop(1,'#1c296800');g.fillStyle=f;g.fillRect(0,0,w,h*.34);
- g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
- for(let i=i0+1;i<=i0+3;i++){const z=i*C,q=P(-150,z+2),l=P(0,z+26);if(q&&q[1]>h*.16&&q[1]<h*.95&&q[0]>w*.1){const fs=clamp(15.5*k*(.62+q[1]/h*.5),10,21);g.font=`600 ${fs}px Dash,${FONT}`;g.strokeStyle='#24398f';g.lineWidth=fs*.24;const n=ST[((i%4)+4)%4];g.strokeText(n,q[0],q[1]);g.fillStyle='#fff';g.fillText(n,q[0],q[1])}
-  if(l&&l[1]>h*.2&&l[1]<h*.72){const u=clamp(l[1]/h,.3,.8)*k*13;g.fillStyle='#fff';g.beginPath();g.roundRect(l[0]-u*.5,l[1]-u*1.7,u,u*1.75,u*.28);g.fill();g.fillStyle='#22337e';g.beginPath();g.roundRect(l[0]-u*.36,l[1]-u*1.55,u*.72,u*1.46,u*.2);g.fill();['#ff6a5e','#ffc84a','#57e08a'].forEach((q,n)=>{g.fillStyle=q;g.beginPath();g.arc(l[0],l[1]-u*(1.3-n*.47),u*.17,0,7);g.fill()})}}
- const p=P(0,s);g.save();g.translate(...p);g.scale(k*.86,k*.86);g.fillStyle='#8fc0ff38';g.beginPath();g.ellipse(0,2,34,24,0,0,7);g.fill();g.beginPath();g.moveTo(0,-15);g.quadraticCurveTo(6,-4,15,9);g.quadraticCurveTo(16,14,10,13.5);g.quadraticCurveTo(0,8.500,-10,13.5);g.quadraticCurveTo(-16,14,-15,9);g.quadraticCurveTo(-6,-4,0,-15);g.closePath();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#4fcfc6';g.fill();g.restore()};
-const dial=p=>{$('needle').setAttribute('transform',`rotate(${p>0?p*180:Math.max(-22,p*42)} 1080 945)`);$('gc').style.opacity=clamp(-p*1.7,0,.85)};
-loop(c,dt=>{boot-=dt;if(intro<1.7){v=0;pw=0}
- // hold: throttle eases in and the white needle climbs. let go: the motor charges the battery until it settles at a cruise
- const idle=calm?0:20,want=done?-.7:held?.94:v>idle+1.5?-.55:v<idle-1?.24:idle?.1:0;pw+=(want-pw)*Math.min(1,dt*(held?.32:2.4));
- if(held||done||v>idle+1.5)v+=((pw>0?pw*11.5:pw*15)-v*v*.00068)*dt;else v+=(idle-v)*Math.min(1,dt*.55);v=clamp(v,0,112);if(done&&v<.6)v=0;s+=v*1.5*dt;
- if(!done){left-=v*dt/3600*14;if(left<=.04)done=6}else{done-=dt;if(done<=0){done=0;left=2.4}}
- mix=calm?+link:clamp(mix+(link&&boot<0?1:-1)*dt*2.6,0,1);c.style.opacity=mix;if(mix>0)draw();
- miles+=v*dt/3600*14;$('mph').textContent=Math.round(v);$('odo').textContent=Math.floor(miles);$('trip').textContent=done?'Arrived at Cal State Fullerton':left.toFixed(1)+' mi to Cal State Fullerton';dial(v||held?pw:0);$('evoff').style.opacity=pw>.78?1:0;
- // ignition self-test: the needle and speed sweep up and back once
- if(intro<1.7){intro+=dt;const q=Math.sin(Math.PI*clamp((intro-.35)/1.3,0,1))**1.4;$('mph').textContent=Math.round(q*88);dial(q)}});
-const b=$('drive'),go=x=>{held=x;b.textContent=x?'Driving':'Hold to drive'};
-b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch{}go(true)});for(const e of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(e,()=>go(false));b.addEventListener('contextmenu',e=>e.preventDefault());
-b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(true)}});b.addEventListener('keyup',()=>go(false));
-const pick=x=>{link=x;boot=0;$('link').setAttribute('aria-pressed',x);$('stock').setAttribute('aria-pressed',!x)};$('link').onclick=()=>pick(true);$('stock').onclick=()=>pick(false);
-if(!calm&&matchMedia('(hover:hover)').matches)$('top').addEventListener('pointermove',e=>{$('pod').style.transform=`rotateY(${(e.clientX/innerWidth-.5)*9}deg) rotateX(${(.5-e.clientY/innerHeight)*7}deg)`})}
-
-/* drive clip: plays only while visible; stays still for reduced motion until asked */
-for(const[vi,bi]of[['vid','play'],['vid2','play2']]){const v=$(vi),b=$(bi);let want=!calm;v.muted=true;const go=()=>v.play().catch(()=>{});v.onplay=()=>b.textContent='Pause';v.onpause=()=>b.textContent='Play';b.onclick=()=>{want=v.paused;want?go():v.pause()};new IntersectionObserver(e=>{e[0].isIntersecting?want&&go():v.pause()},{threshold:.25}).observe(v)}
-$('cmp').oninput=e=>$('ba').style.setProperty('--c',e.target.value+'%');
-
-/* signal path */
-{const S=[['iPhone','The iPhone plugs in over USB as usual. ClarityLink tells it this car has a second screen, so it starts sending a separate map stream.'],['Hook','A small C library loads with the car’s own CarPlay receiver and adds one more display to the list the car advertises.'],['Decrypt','The map stream arrives encrypted. The library calls the receiver’s own functions to unlock each frame as it comes in.'],['Decode','Frames cross a local socket to a module inside the factory cluster app, where the Tegra chip decodes the video in hardware.'],['Dash','The map appears on the cluster’s navigation page. Speed, power and warnings stay exactly where they were.']];
-$('steps').insertAdjacentHTML('beforeend',S.map(x=>`<button>${x[0]}</button>`).join(''));const b=[...$('steps').querySelectorAll('button')];const go=n=>{b.forEach((e,i)=>{e.setAttribute('aria-pressed',i===n);e.classList.toggle('on',i<=n)});$('fill').style.width=n*20+'%';const w=$('what');clearTimeout(go.t);if(!w.textContent||calm)w.textContent=S[n][1];else{w.classList.add('swap');go.t=setTimeout(()=>{w.textContent=S[n][1];w.classList.remove('swap')},150)}};let n=0,auto=!calm,on=false;b.forEach((e,i)=>e.onclick=()=>{auto=false;$('what').setAttribute('aria-live','polite');go(n=i)});go(0);new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.6}).observe($('path'));setInterval(()=>{if(auto&&on)go(n=(n+1)%5)},3200)}
-
-/* Mouse Trade: a small working phone with sample data */
-{const seed=q=>{let x=q*9301+7;return()=>(x=(x*9301+49297)%233280)/233280},mk=(q,end,vol,up)=>{const r=seed(q);let p=1;const d=Array.from({length:90},()=>p*=1+(r()-.5+up)*vol);const k=end/d[89];return d.map(v=>v*k)};
-const f$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const plot=(c,px,ch,d0)=>{let d=d0,at=null,raf=0,grow=1;const draw=()=>{if(!c.clientWidth)return;const[g,w,h]=fit(c),lo=Math.min(...d),hi=Math.max(...d),X=i=>4+i/89*(w-14),Y=p=>h-14-(p-lo)/(hi-lo||1)*(h-28),i=at??Math.round(89*grow),col=d[i]>=d[0]?'#5ecb3c':'#f0622d';
- if(at!==null){g.strokeStyle='#ffffff30';g.lineWidth=2.5;g.beginPath();d.forEach((p,j)=>g.lineTo(X(j),Y(p)));g.stroke()}g.lineJoin='round';g.lineWidth=2.5;g.strokeStyle=col;g.beginPath();for(let j=0;j<=i;j++)g.lineTo(X(j),Y(d[j]));g.stroke();if(at!==null){g.strokeStyle='#ffffff60';g.lineWidth=1;g.beginPath();g.moveTo(X(i),0);g.lineTo(X(i),h);g.stroke()}g.fillStyle=col+'40';g.beginPath();g.arc(X(i),Y(d[i]),10,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(X(i),Y(d[i]),5,0,7);g.fill();
- const x=d[i]-d[0];px.textContent=f$(d[i]);ch.textContent=(x<0?'−':'+')+f$(Math.abs(x))+' ('+Math.abs(x/d[0]*100).toFixed(2)+'%)';ch.style.color=col};
- const tween=(ms,step)=>{cancelAnimationFrame(raf);const t0=performance.now();if(calm){step(1);draw();return}const f=n=>{const u=clamp((n-t0)/ms,0,1);step(u);draw();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
- const mv=e=>{const r=c.getBoundingClientRect();cancelAnimationFrame(raf);grow=1;at=clamp(Math.round((e.clientX-r.left-4)/(r.width-14)*89),0,89);draw()};c.addEventListener('pointermove',mv);c.addEventListener('pointerdown',mv);for(const e of['pointerleave','pointercancel'])c.addEventListener(e,()=>{at=null;draw()});new ResizeObserver(draw).observe(c);
- return{trace:()=>tween(1100,u=>grow=1-(1-u)**3),glide:to=>{const from=d;grow=1;at=null;tween(380,u=>{const e=1-(1-u)**4;d=u<1?from.map((v,i)=>v+(to[i]-v)*e):to})}}};
-const R=[mk(3,12480,.007,.02),mk(6,12480,.011,.05),mk(9,12480,.016,.04),mk(4,12480,.022,.07)],main=plot($('chart'),$('px'),$('ch'),R[1]),one=plot($('chart2'),$('px2'),$('ch2'),mk(5,64.2,.014,.05));
-const rb=[...$('rng').querySelectorAll('button')];rb.forEach((e,i)=>e.onclick=()=>{rb.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));main.glide(R[i])});
-const order=['home','quote','trade','port','ai'],tabs=['home','trade','port','ai'],glow={home:'#2f9e4460',quote:'#2f9e4460',trade:'#f0622d50',port:'#9780dc60',ai:'#8b5cf680'};let cur='home';
-const show=n=>{if(n===cur)return;const at=order.indexOf(n);cur=n;order.forEach((k,i)=>{const e=$(k);e.classList.toggle('on',k===n);e.classList.toggle('past',i<at);e.inert=k!==n});$('phone').style.setProperty('--glow',glow[n]);const ti=tabs.indexOf(n==='quote'?'home':n);document.querySelector('#tabs i').style.transform=`translateX(${ti*100}%)`;document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===ti));if(n==='home')main.trace();if(n==='quote')one.trace()};
-order.forEach(k=>$(k).inert=k!=='home');$('phone').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
-// order ticket: the uncertain-order rule, playable
-let q=10,busy=0;const tot=()=>{$('qty').textContent=q;$('tot').textContent=f$(q*64.2)};$('less').onclick=()=>{q=Math.max(1,q-1);tot()};$('more').onclick=()=>{q=Math.min(99,q+1);tot()};$('drop').onclick=()=>$('drop').setAttribute('aria-checked',$('drop').getAttribute('aria-checked')!=='true');
-const res=(h,p,c)=>{const r=$('res');r.style.setProperty('--c',c);r.children[0].textContent=h;r.children[1].textContent=p;r.classList.remove('hide');r.scrollIntoView&&($('trade').scrollTop=999)};
-$('send').onclick=()=>{const lost=$('drop').getAttribute('aria-checked')==='true';$('res').classList.add('hide');$('send').disabled=true;$('send').textContent='Order saved, sending';clearTimeout(busy);busy=setTimeout(()=>{$('send').disabled=false;$('send').textContent='Send order';lost?res('Needs review','The connection dropped, so the broker may already have this order. Check it before sending again.','#ffc65c'):res('Order accepted',`Buy ${q} DEMO at $64.20 is waiting to fill.`,'#5ecb3c')},1300)};
-// assistant: canned answers about a made-up ticker
-const A=['DEMO is up over the past month and sits near the top of its recent range. Most of that move came in the last two weeks.','Recent support is near $61 and resistance is near $66. The current price of $64.20 sits between them.','You hold 10 shares at an average cost of $58.90. The position is up about 9% and $1.77 from its next milestone.','DEMO moves more than the broad market from day to day. It’s one of three holdings here, so swings will show in your total.'];let typing=0;
-[...$('asks').children].forEach((b,i)=>b.onclick=()=>{$('ai').classList.add('talk');document.querySelector('#ans .me').textContent=b.querySelector('small').textContent;clearTimeout(typing);$('out').innerHTML=A[i].split(' ').map((w,j)=>`<span style="animation-delay:${300+j*38}ms">${w}</span>`).join(' ')});$('again').onclick=()=>$('ai').classList.remove('talk');
-// the phone follows the story as you scroll
-const li=[...$('feat').children];li[0].classList.add('act');if(matchMedia('(min-width:761px)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){li.forEach(o=>o.classList.toggle('act',o===e.target));show(e.target.dataset.s)}}),{rootMargin:'-48% 0px -48% 0px'});li.forEach(l=>io.observe(l))}
-const first=new IntersectionObserver(e=>{if(e[0].isIntersecting){first.disconnect();main.trace()}},{threshold:.3});first.observe($('phone'))}
-
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjamin.reyes9@icloud.com');$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('mail'))}setTimeout(()=>$('copy').textContent='Copy email',1800)};
-
-/* the rocket loads only when you get close to it */
-{const c=$('rocket'),b=$('go');let api=null,n=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
- import('./rocket.min.js').then(m=>{api=m.launchpad(c,{calm,onState:(s,km,end)=>{$('km').textContent=km+' km';$('phase').textContent=s;if(end){b.disabled=false;b.textContent='Launch again'}}});loop(c,dt=>{api.step(dt);if(n++===2)c.classList.add('on')})}).catch(()=>{b.hidden=true;$('phase').textContent=''})},{rootMargin:'900px'});io.observe($('pad'));
-b.onclick=()=>{if(api?.launch()){b.disabled=true;b.textContent='In flight';c.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}}
-
-/* free throws */
-{const c=$('hoop');let t=0,shot=null,made=0,streak=0,net=0;const E=()=>Math.sin(t*2.6);
-const ball=(g,x,y,r,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#f08a3c';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.strokeStyle='#3a1c08';g.lineWidth=1.6;g.beginPath();g.moveTo(-r,0);g.lineTo(r,0);g.moveTo(0,-r);g.lineTo(0,r);g.stroke();g.beginPath();g.arc(-r*1.3,0,r*.95,-.75,.75);g.stroke();g.beginPath();g.arc(r*1.3,0,r*.95,2.4,3.9);g.stroke();g.restore()};
-loop(c,dt=>{if(!shot)t+=dt*(calm?.45:1);$('pin').style.left=50+E()*50+'%';net=Math.max(0,net-dt*2.5);const[g,w,h]=fit(c),hx=w*.78,hy=h*.36,r=15,sx=w*.16,sy=h-32;
- g.strokeStyle='#ffffff30';g.lineWidth=2;g.beginPath();g.moveTo(0,h-14);g.lineTo(w,h-14);g.stroke();g.strokeStyle='#ffffff70';g.lineWidth=6;g.beginPath();g.moveTo(hx+52,h-14);g.lineTo(hx+52,hy);g.stroke();g.fillStyle='#f5f5f8';g.fillRect(hx+34,hy-66,7,84);
- let bx=sx,by=sy,ro=0;if(shot){shot.u+=dt/.95;const u=shot.u,tx=hx+shot.e*70;if(u<1){bx=sx+(tx-sx)*u;by=sy+(hy-sy)*u-4*h*.42*u*(1-u)*.9}else{const q=u-1;if(shot.ok){bx=hx;by=hy+q*260;if(!shot.hit){shot.hit=1;net=1}}else{const dir=shot.e<0?-1:tx>hx+10?-1:1;bx=tx+dir*q*90;by=hy-60*q+330*q*q}}ro=u*7;
-  if(by>h-28&&u>1){if(shot.ok){made++;streak++}else streak=0;$('score').textContent=shot.ok?(streak>2?`${streak} in a row. You’re hired.`:`Good. ${made} made.`):shot.e<0?'Short. Let it go later.':'Long. Let it go sooner.';shot=null}}
- ball(g,bx,by,r,ro);
- g.strokeStyle='#ffffffb0';g.lineWidth=1.3;const nb=hy+34+net*9;g.beginPath();for(let i=0;i<=4;i++){const a=hx-24+i*12;g.moveTo(a,hy);g.lineTo(hx-13+i*6.5,nb);if(i<4){g.moveTo(a+12,hy);g.lineTo(hx-13+i*6.5,nb)}}g.stroke();g.strokeStyle='#ff6a3c';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(hx-26,hy);g.lineTo(hx+32,hy);g.stroke()});
-$('shoot').onclick=()=>{if(shot)return;const e=E();shot={u:0,e,ok:Math.abs(e)<=.24}}}
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
