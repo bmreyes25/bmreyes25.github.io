@@ -159,12 +159,13 @@ const K={car:[[0,5],[5,5],[12,10.2],[25.6,10.2],[26,9.92],[26.45,10.03],[26.9,9.
  bp:[[IGN,0],[UP0-.5,1],[HOT,1],[SEP-.1,.12],[SEP+.3,0],[13.8,0],[14.3,.85],[15.8,.8],[16.2,0],[20.8,0],[21.4,.95],[23.6,.62],[25.2,.3],[25.7,0]],
  sy:[[SEP,Y1+8],[12.6,Y1+20],[14,Y1+42],[16,Y1+90]],ry:[[CUT,78],[33.4,33],[35.2,24.5],[36.8,17.2],[38.2,12.2],[39.6,10.25]],rx:[[CUT,-11],[33.4,-6.6],[36.4,-2.4],[38.2,-.25],[39.2,0]],rr:[[CUT,1.36],[31,1.5],[33.6,1.42],[34.9,1.32],[36.6,-.2],[37.7,.07],[38.8,0]],
  sp:[[HOT-.05,0],[SEP,1],[16,1],[16.4,0],[34.7,0],[35.3,1],[36.8,.85],[39.2,.32],[39.7,0]],km:[[UP0,0],[7,4],[9,21],[SEP,64],[14.6,92],[17,58],[19,24],[21,8],[23,2],[25.4,0],[CUT-.01,0],[CUT,41],[31,24],[33.4,11],[35.2,5],[37,1],[39,0]]};
-export function launchpad(canvas,{onState=()=>{},calm=false}={}){
+export async function launchpad(canvas,{onState=()=>{},calm=false}={}){
  const r=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}),small=Math.min(innerWidth,innerHeight)<700;r.toneMapping=T.ACESFilmicToneMapping;if(!small){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(19,1,1,3000);sc.environment=daylight(r);const world=new T.Group();sc.add(world);
+ const rest=()=>new Promise(k=>setTimeout(k,16)); // hand the page back between heavy steps
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(19,1,1,3000);sc.environment=daylight(r);await rest();const world=new T.Group();sc.add(world);
  const key1=new T.DirectionalLight(0xffdcc0,1.5);key1.position.set(-9,11,10);sc.add(key1,key1.target);if(!small){key1.castShadow=true;key1.shadow.mapSize.set(2048,2048);Object.assign(key1.shadow.camera,{left:-9,right:9,top:12,bottom:-12,near:1,far:60});key1.shadow.bias=-.0006;key1.shadow.normalBias=.02}
  const rim=new T.DirectionalLight(0xa9c4ff,1.1);rim.position.set(8,5,-9);sc.add(rim);const fire=new T.PointLight(0xff9a5c,0,34,1.5);world.add(fire);
- const U=vehicle(),S=site(),{booster,ship}=U;world.add(booster,ship,S.root);if(!small)world.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.isShaderMaterial){o.castShadow=true;o.receiveShadow=true}});
+ const U=vehicle();await rest();const S=site(),{booster,ship}=U;world.add(booster,ship,S.root);if(!small)world.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.isShaderMaterial){o.castShadow=true;o.receiveShadow=true}});
  // sky: blue-grey into warm peach, thinning into space
  const sky=new T.Mesh(new T.SphereGeometry(900,40,30),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{d:{value:0},s:{value:0},t:{value:0},y0:{value:0}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;uniform float d,s,t,y0;${NS}
  void main(){vec3 q=normalize(p);float y=q.y;vec3 k=mix(vec3(.93,.70,.53),vec3(.80,.69,.62),smoothstep(0.,.05,y));k=mix(k,vec3(.52,.56,.64),smoothstep(.03,.16,y));k=mix(k,vec3(.27,.34,.45),smoothstep(.13,.36,y));
@@ -176,11 +177,14 @@ export function launchpad(canvas,{onState=()=>{},calm=false}={}){
  void main(){float R=length(w),n=fb(w*vec2(.05,.12)),g=fb(w*vec2(.5,.9)+9.);vec3 c=mix(vec3(.25,.21,.18),vec3(.36,.30,.25),g);c=mix(c,vec3(.21,.21,.15)*(.7+.6*g),smoothstep(.50,.56,n));c=mix(c,mix(vec3(.88,.68,.54),vec3(.46,.52,.60),smoothstep(.2,.7,g)),smoothstep(.40,.35,n)*.8);
  c=mix(c,vec3(.33,.31,.30)*(.85+.3*g),smoothstep(11.,4.5,R)*.9);c*=1.-.55*exp(-R*R*.10)-.45*exp(-pow(length(w-vec2(2.62,0.)),2.)*.5);c=mix(c,vec3(.72,.60,.54),smoothstep(25.,260.,R)*.85);c=mix(c,vec3(.62,.55,.53),smoothstep(9.,34.,y0)*.72);c+=vec3(1.,.42,.14)*f*exp(-R*.12);
  float e=smoothstep(-430.,-400.,w.y+(fb(vec2(w.x*.008,3.))-.5)*260.);gl_FragColor=vec4(c*d,o*e);}`}));land.rotation.x=-Math.PI/2;land.position.set(0,S.G,-380);land.renderOrder=-3;sc.add(land);
- const vap=new Vapour(small?230:460,world),N=vap.n,R=Math.random,STEAM=[1,.97,.95],DUST=[.62,.50,.42],SOOT=[.62,.60,.63];
+ await rest();const vap=new Vapour(small?230:460,world),N=vap.n,R=Math.random,STEAM=[1,.97,.95],DUST=[.62,.50,.42],SOOT=[.62,.60,.63];
  // drifting banks of cloud that give the climb some speed
  const banks=new Vapour(16,world);banks.d.forEach((p,i)=>{banks.add(p,(R()-.5)*34,20+i*3.1,-9-R()*16,0,0,0,1e9,0,0,.5,[1,.93,.9]);p.s1=p.s0=9+R()*9;p.w=0});
+ let lost=false,cost=16,seen=0,tier=0;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{sc.environment=daylight(r);lost=false;W=0});
+ // slow device? trade sharpness first, then shadows and smoke
+ const pace=dt=>{if(++seen<40||dt>=.05&&seen<90)return;cost+=(dt*1000-cost)*.04;if(cost>26&&tier<3&&seen>70){tier++;seen=45;cost=18;if(tier===2&&r.shadowMap.enabled){r.shadowMap.enabled=false;key1.castShadow=false}if(tier===3)vap.n=Math.round(vap.n*.55);W=0}};
  let W=0,H=0,stacked=true,t=-1,run=false,yaw=-.42,vy=0,drag=null,time=0,exp=1,c=null,snap=true,hold=0,insp=null;
- const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;stacked=getComputedStyle(canvas).position==='relative';r.setPixelRatio(Math.min(devicePixelRatio||1,w>900?1.5:2));r.setSize(w,h,false);cam.aspect=w/h;snap=true};
+ const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;stacked=getComputedStyle(canvas).position==='relative';r.setPixelRatio(Math.min(devicePixelRatio||1,[w>900?1.5:2,1.25,1,.8][tier]));r.setSize(w,h,false);cam.aspect=w/h;if(!run)snap=true};
  // turn a stage about its middle, not its engines
  const place=(o,x,y,rz,mid)=>{o.position.set(x+Math.sin(rz)*mid,y+mid-Math.cos(rz)*mid,0);o.rotation.z=rz};
  const pose=t=>{const s={by:0,bx:0,br:0,sy:8,sx:0,sr:0,pb:0,ps:0,car:5,arm:.12,qd:1,brk:0,ship:true,name:'On the pad',km:0,fly:0};if(t<0)return s;
@@ -199,7 +203,7 @@ export function launchpad(canvas,{onState=()=>{},calm=false}={}){
   if(t>=CAUGHT-.2&&t<CAUGHT+2.6)vap.rate('res',dt,10,p=>vap.add(p,(R()-.5)*.6,s.by-.3,(R()-.5)*.6,(R()-.5)*.6-.3,-.5,(R()-.5)*.6,2.2+R()*1.6,.4,1.7,.3,SOOT,.5));if(t>=GRAB-.2&&t<GRAB+2.4)vap.rate('res',dt,9,p=>vap.add(p,(R()-.5)*.5,s.sy-.2,(R()-.5)*.5,-.4,-.45,(R()-.5)*.5,2+R()*1.6,.35,1.5,.28,SOOT,.5));
   // cold boil-off while fuelled
   const cold=t<0?1:t<UP0?1.8:t>45?.6:0;if(cold)for(const[id,y,a]of[['v1',8.75,-1.15],['v2',6.2,-1.35],['v3',.9,1.9]])vap.rate(id,dt,(calm?2:5)*cold*(.45+.55*Math.max(0,Math.sin(time*.5+y))),p=>vap.add(p,Math.sin(a)*.54,y,Math.cos(a)*.54,Math.sin(a)*(.6+R()*.4)-.1,-.12-R()*.25,Math.cos(a)*.5,1.9+R()*1.5,.12,.75+R()*.7,.36,STEAM,.75,-.05))};
- const step=dt=>{size();time+=dt;if(run)t+=dt;if(t>=END){t=-1;run=false;onState('Ready to fly again',0,true)}
+ const step=dt=>{if(lost)return;pace(dt);size();time+=dt;if(run)t+=dt;if(t>=END){t=-1;run=false;onState('Ready to fly again',0,true)}
   const s=pose(t);place(booster,s.bx,s.by,s.br,4);place(ship,s.sx,s.sy,s.sr,2.6);ship.visible=s.ship;S.setCar(s.car);S.open(s.arm);S.plug(s.qd);
   // surfaces trim independently
   U.brakes.forEach(({h,s:rod},i)=>{const k=s.brk*(.82+.22*Math.sin(time*2.1+i*1.9)*(t<24?1:.2));h.rotation.x=k;rod.visible=k>.05;rod.rotation.x=k*1.02});
@@ -222,6 +226,7 @@ export function launchpad(canvas,{onState=()=>{},calm=false}={}){
   exp=1.02*(1-ss(CUT-.3,CUT,t)*(1-ss(CUT,CUT+.4,t)));if(run&&t>=CUT&&t-dt<CUT)snap=true;r.toneMappingExposure=exp;r.render(sc,cam);if(run)onState(s.name,Math.round(s.km))};
  const RED=new T.Color(1,.28,.22);
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};vy=0});addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)*.008,n=performance.now();vy=cl(d/Math.max(.008,(n-drag.t)/1000),-3,3);yaw+=d;drag={x:e.clientX,t:n}});for(const e of['pointerup','pointercancel'])addEventListener(e,()=>drag=null);
+ size();try{await r.compileAsync(sc,cam)}catch{}
  return{step,launch(){if(run)return false;run=true;t=0;return true},
   // jump to the next chapter
   skip(){if(!run)return;const n=[UP0,HOT-.2,13,21,CUT+.02,34.6,GRAB-1.6,END-.01].find(x=>x>t+.3);t=n??END;snap=true;vap.clear()},
